@@ -665,3 +665,6 @@ html[data-theme="dark"] .theme-btn:hover .tb-ic:after{transform:translateX(10px)
 .sayhi b{font-weight:500;font-size:12px}
 /* motion: every two-up row splits on the same 50/50 column line */
 @media (min-width:761px){.mrow .mv,.mrow-note .mv,.mrow-note .mnote{flex:1 1 0}}
+/* motion posters: same height as brand guidelines, flat grey extends (no crop) */
+@media (min-width:761px){.mv-v:has(video[src*="astruct-motion-posters"]){aspect-ratio:1712/1294!important;background:#ddd}
+.mv-v video[src*="astruct-motion-posters"]{object-fit:contain}}
