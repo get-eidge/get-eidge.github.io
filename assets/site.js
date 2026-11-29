@@ -203,6 +203,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SC=[
     {t:'Brand builder',d:2000,im:['me','b_ai','b_astote','b_gcgc','w:p029_0','w:p018_7'],c:['that’s me','packaging','identity','merch','digital','campaign']},
+    {t:'Graphic designer',d:2000,im:['g:social/bk-2','g:social/roots-2','g:video/big-shift','g:social/qm-day-2','g:social/cinnabon-1','g:video/astruct-brand-motion'],c:['social','campaign','motion','events','social','motion']},
     {t:'AI buddy',d:2000,im:['v:ai_cloud','ai_claude','ai_squig'],c:[]},
     {t:'Street photographer',im:['p67','p66','p70','p77'],c:[]},
     {t:'History nerd',im:['p32','p24','p08','p15','p17','l03'],c:['old','stone','stories','light','patience','domes']},
@@ -240,7 +241,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     [[2,0,2],[0,1,1],[0,2,2]]];
   const pool=n=>mob?(n<=3?LM3:n===4?LM4:LM):(n<=3?LD3:n===4?LD4:LD);
   const FOCUS={"dive01":[0.45,0.45],"l03":[0.48,0.55],"l04":[0.5,0.5],"l05":[0.45,0.65],"l07":[0.3,0.35],"l14":[0.4,0.45],"l15":[0.5,0.5],"l16":[0.5,0.5],"l19":[0.5,0.55],"l20":[0.5,0.6],"l21":[0.5,0.45],"l22":[0.5,0.5],"l23":[0.3,0.4],"me":[0.5,0.4],"p08":[0.45,0.5],"p15":[0.55,0.5],"p17":[0.4,0.5],"p20":[0.5,0.5],"p24":[0.5,0.36],"p32":[0.5,0.56],"p33":[0.45,0.35],"p36":[0.4,0.55],"p40":[0.3,0.5],"p48":[0.45,0.35],"p51":[0.5,0.3],"p66":[0.4,0.5],"p67":[0.5,0.5],"p68":[0.5,0.55],"p69":[0.5,0.55],"p70":[0.5,0.55],"p71":[0.5,0.5],"p72":[0.5,0.5],"p73":[0.5,0.5],"p77":[0.55,0.55],"p87":[0.4,0.45],"p88":[0.6,0.45],"pool01":[0.5,0.45],"tv01":[0.4,0.6],"tv02":[0.5,0.6],"tv03":[0.45,0.4],"tv04":[0.6,0.45],"w:p004_0":[0.55,0.55],"w:p013_0":[0.45,0.45],"w:p018_7":[0.5,0.4],"w:p029_0":[0.5,0.5],"w:p035_0":[0.5,0.55],"p25":[0.5,0.45],"p49":[0.5,0.45],"p38":[0.5,0.5],"b_ai":[0.5,0.47],"b_astote":[0.4,0.5],"b_gcgc":[0.5,0.48],"p16":[0.5,0.5],"l18":[0.47,0.45]};
-  const url=k=>k.startsWith('v:')?'assets/life/'+k.slice(2)+'.mp4':mob?'assets/hm/'+k.replace('w:','w_')+'.webp':k==='me'?'assets/brand/me.webp':k.startsWith('w:')?'assets/img/'+k.slice(2)+'.webp':'assets/life/'+k+'.webp';
+  const url=k=>k.startsWith('g:')?'assets/'+k.slice(2)+'.webp':k.startsWith('v:')?'assets/life/'+k.slice(2)+'.mp4':mob?'assets/hm/'+k.replace('w:','w_')+'.webp':k==='me'?'assets/brand/me.webp':k.startsWith('w:')?'assets/img/'+k.slice(2)+'.webp':'assets/life/'+k+'.webp';
   const cache={};const load=k=>k.startsWith('txt:')?Promise.resolve((()=>{const [h,sub,bg]=k.slice(4).split('|');return {txt:true,h,sub,bg};})()):cache[k]||(cache[k]=k.startsWith('v:')?new Promise(r=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.k=k;v.vid=true;let done=false;const ok=()=>{if(done)return;done=true;v.width=v.videoWidth;v.height=v.videoHeight;v.play().catch(()=>{});r(v);};v.addEventListener('loadeddata',ok);v.onerror=()=>{if(!done){done=true;r(null);}};setTimeout(()=>{if(!done&&v.readyState>=2)ok();},4000);v.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-1';document.body.appendChild(v);v.src=url(k);v.load();}):new Promise(r=>{const im=new Image();im.decoding='async';im.k=k;im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>r(im));};im.onerror=()=>r(null);im.src=url(k);}));
   const loadScene=i=>Promise.all(SC[i].im.map(load));
   const role=document.getElementById('role');
@@ -299,7 +300,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     const nw=sl.map((rc,k)=>makeWin(rc,ims[k],SC[i].c[k],instant?now-5000:t0+k*25));
     wins=old.concat(nw);setTimeout(()=>{wins=wins.filter(w=>!w.out);},420);
     if(role){window.scramble&&!reduce?window.scramble(role,SC[i].t,300):role.textContent=SC[i].t;}
-    if(!reduce)timer=setTimeout(()=>scene((si+1)%SC.length),SC[si].d||1000);}
+    if(!reduce)timer=setTimeout(()=>scene((si+1)%SC.length),2000);}
   // intro: the eidge logo, as is, on the black stage
   const morphImg=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='assets/brand/morph.webp?v=1';});
   const logoImg=new Promise(r=>{const im=new Image();im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>r(im));};im.onerror=()=>r(null);im.src='assets/brand/eidge-lg.png?v=2';});
