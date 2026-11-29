@@ -267,7 +267,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     const wrap=(t,f,maxW)=>{const out=[];let line='';for(const wd of t.split(' ')){const tt=line?line+' '+wd:wd;if(ctx.measureText(tt).width>maxW&&line){out.push(line);line=wd;}else line=tt;}if(line)out.push(line);return out;};
     let yy=y+p;for(const l of wrap(c.h,fs,w-2*p)){ctx.fillText(l,x+p,yy);yy+=fs*1.02;}
     const fs2=Math.max(11*D,fs*.42);ctx.font='500 '+Math.round(fs2)+'px Inter, sans-serif';const ls=wrap(c.sub,fs2,w-2*p);let y2=y+h-p-ls.length*fs2*1.25;for(const l of ls){ctx.fillText(l,x+p,y2);y2+=fs2*1.25;}}
-  function cover(im,x,y,w,h,z){if(im.txt)return card(im,x,y,w,h);if(im.k&&im.k.startsWith('g:')){const s=Math.min(w/im.width,h/im.height),iw=im.width*s,ih=im.height*s;ctx.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih);return;}const s=Math.max(w/im.width,h/im.height)*z,iw=im.width*s,ih=im.height*s;const f=FOCUS[im.k]||[.5,.5];const ox=Math.min(0,Math.max(w-iw,w/2-f[0]*iw)),oy=Math.min(0,Math.max(h-ih,h/2-f[1]*ih));ctx.drawImage(im,x+ox,y+oy,iw,ih);}
+  function cover(im,x,y,w,h,z){if(im.txt)return card(im,x,y,w,h);const s=Math.max(w/im.width,h/im.height)*z,iw=im.width*s,ih=im.height*s;const f=FOCUS[im.k]||[.5,.5];const ox=Math.min(0,Math.max(w-iw,w/2-f[0]*iw)),oy=Math.min(0,Math.max(h-ih,h/2-f[1]*ih));ctx.drawImage(im,x+ox,y+oy,iw,ih);}
   function slots(n){const P=pool(n),L=P[tpl%P.length];const C=mob?4:8,R=mob?4:3;
     const rg=B.g;const cw=(B.w-(C-1)*B.g)/C;const rh=Math.min(cw*1.12,(B.h+B.cap-(R-1)*rg)/R);
     const gw=B.w,gh=R*rh+(R-1)*rg;const oy=B.y;
