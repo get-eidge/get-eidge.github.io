@@ -660,3 +660,6 @@ html[data-theme="dark"] .theme-btn:hover .tb-ic:after{transform:translateX(16px)
 .theme-btn:hover .tb-ic:after{transform:translateX(1px)}
 html[data-theme="dark"] .theme-btn .tb-ic:after{transform:translateX(11px)}
 html[data-theme="dark"] .theme-btn:hover .tb-ic:after{transform:translateX(10px)}
+/* minimal Say hi */
+.sayhi{font:500 13px Inter,sans-serif;border-width:1px;padding:5px 12px;gap:5px;align-items:center}
+.sayhi b{font-weight:500;font-size:12px}
