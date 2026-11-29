@@ -586,9 +586,9 @@ html[data-theme="dark"] .hx3{background:#0b0b0b;color:#f2f1ee}
 }
 
 /* ===== earthy colour themes (replace day / night): black text on cream, sage or blue ===== */
-html[data-theme="cream"]{--paper:#ece7d9;--grey:#e1dbcb;--line:rgba(14,14,14,.16)}
+html[data-theme="cream"]{--ink:#0e0e0e;--paper:#f7f7f6;--grey:#ececea;--line:rgba(14,14,14,.14)}
 html[data-theme="sage"]{--paper:#586d51;--grey:#4f6249;--line:rgba(14,14,14,.22)}
-html[data-theme="blue"]{--paper:#468bbb;--grey:#3f7fad;--line:rgba(14,14,14,.22)}
+html[data-theme="dark"]{--ink:#f7f7f6;--paper:#0e0e0e;--wine:#f7f7f6;--grey:#1b1b1a;--line:rgba(247,247,246,.16)}
 html[data-theme] body{background:var(--paper);color:var(--ink)}
 .nav{mix-blend-mode:normal;color:var(--ink)}
 .nav .logo img{filter:none}
@@ -614,7 +614,7 @@ html[data-theme] body{background:var(--paper);color:var(--ink)}
 .theme-btn[data-next="blue"] .tb-ic{background:#468bbb}
 .theme-btn:hover .tb-ic{transform:none}
 .lightbox{background:var(--paper)}
-@media (max-width:860px){.nav nav,.nav.solid nav{color:#ece7d9}.nav.open{color:#ece7d9}}
+@media (max-width:860px){.nav nav,.nav.solid nav{color:var(--paper)}.nav.open{color:var(--paper)}}
 .tb-ic{border-radius:50%}
 /* logo grid: lines and hover follow the colour theme */
 .marks,.marks li{border-color:var(--line,rgba(14,14,14,.16))}
@@ -630,3 +630,14 @@ html[data-theme="cream"] .marks li:hover{background:rgba(255,255,255,.5)}
 .nav .logo .logo-m{display:block;height:46px;aspect-ratio:684/178;margin-left:calc(-46px*684/178*.067);background:currentColor;
   -webkit-mask:var(--sheet) 0 0/800% 700% no-repeat;mask:var(--sheet) 0 0/800% 700% no-repeat}
 @media (max-width:860px){.nav .logo .logo-m{height:38px;margin-left:calc(-38px*684/178*.067)}}
+
+/* theme switch (cream / black) */
+.theme-btn{gap:9px;font:500 14px Inter,sans-serif;padding:6px 0}
+.theme-btn .tb-t{opacity:.75}
+.theme-btn .tb-ic{position:relative;width:30px;height:18px;border:0;border-radius:999px;background:rgba(14,14,14,.16);transform:none!important;transition:background .3s var(--quart)}
+.theme-btn .tb-ic:after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18);transition:transform .3s var(--expo)}
+html[data-theme="dark"] .theme-btn .tb-ic{background:var(--ink)}
+html[data-theme="dark"] .theme-btn .tb-ic:after{transform:translateX(12px);background:var(--paper);box-shadow:none}
+html[data-theme="dark"] .marks li:hover{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .clients img,html[data-theme="dark"] .mq-t img{filter:brightness(0) invert(1);opacity:.88}
+html[data-theme="dark"] .marks img{filter:invert(1)}

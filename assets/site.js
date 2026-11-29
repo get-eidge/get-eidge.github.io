@@ -192,11 +192,10 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
 
 // day / night theme toggle (choice remembered; first visit follows the device setting)
 (function(){const b=document.getElementById('themeBtn');if(!b)return;const H=document.documentElement;
-  const T=['cream','blue'],N={cream:'Cream',blue:'Blue'};
+  const T=['cream','dark'];
   const cur=()=>{const t=H.getAttribute('data-theme');return T.indexOf(t)<0?'cream':t;};
-  const sync=()=>{const n=T[(T.indexOf(cur())+1)%T.length];b.querySelector('.tb-t').textContent=N[n];b.dataset.next=n;b.setAttribute('aria-label','Change colour to '+N[n].toLowerCase());};
+  const sync=()=>{const d=cur()==='dark',n=d?'cream':'dark';b.dataset.next=n;b.setAttribute('role','switch');b.setAttribute('aria-checked',d?'true':'false');b.setAttribute('aria-label','Dark mode');};
   if(T.indexOf(H.getAttribute('data-theme'))<0)H.setAttribute('data-theme','cream');sync();
-  const lg=document.querySelector('.nav .logo');if(lg)lg.addEventListener('click',()=>{try{localStorage.setItem('eidge-theme',b.dataset.next);}catch(e){}});
   b.addEventListener('click',()=>{const n=b.dataset.next;H.classList.add('theme-anim');H.setAttribute('data-theme',n);try{localStorage.setItem('eidge-theme',n);}catch(e){}sync();setTimeout(()=>H.classList.remove('theme-anim'),600);});})();
 })();
 // hero stage: a strip of photos with one-word captions (editorial agency layout), big title along the bottom
@@ -246,7 +245,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   const loadScene=i=>Promise.all(SC[i].im.map(load));
   const role=document.getElementById('role');
   let W=0,H=0,D=1,mob=false,B={},wins=[],si=-1,tpl=0,visible=true,raf=0,timer=0,logo=null;
-  let BG='#ece7d9',INK='#0e0e0e';const PAL={cream:'#ece7d9',blue:'#468bbb'};const pal=()=>{BG=PAL[HT.getAttribute('data-theme')]||PAL.cream;INK='#0e0e0e';};pal();
+  let BG='#f7f7f6',INK='#0e0e0e';const pal=()=>{const d=HT.getAttribute('data-theme')==='dark';BG=d?'#0e0e0e':'#f7f7f6';INK=d?'#f7f7f6':'#0e0e0e';};pal();
   new MutationObserver(()=>{pal();force=true;}).observe(HT,{attributes:true,attributeFilter:['data-theme']});
   const mc=document.createElement('canvas').getContext('2d');
   const big=document.querySelector('.hx3 .h-big'),someEl=document.getElementById('some');
