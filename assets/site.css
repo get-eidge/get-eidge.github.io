@@ -650,3 +650,5 @@ html[data-theme="dark"] .marks img{filter:invert(1)}
 html[data-theme="dark"] .theme-btn .tb-ic{background:var(--ink)}
 html[data-theme="dark"] .theme-btn .tb-ic:after{transform:translateX(18px);background:var(--paper)}
 html[data-theme="dark"] .theme-btn:hover .tb-ic:after{transform:translateX(16px)}
+/* switch label: light / dark */
+.theme-btn .tb-t{display:inline;opacity:1;font:600 14px Inter,sans-serif;min-width:2.6em;text-align:right}
