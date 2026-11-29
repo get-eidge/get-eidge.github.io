@@ -663,3 +663,5 @@ html[data-theme="dark"] .theme-btn:hover .tb-ic:after{transform:translateX(10px)
 /* minimal Say hi */
 .sayhi{font:500 13px Inter,sans-serif;border-width:1px;padding:5px 12px;gap:5px;align-items:center}
 .sayhi b{font-weight:500;font-size:12px}
+/* motion: every two-up row splits on the same 50/50 column line */
+@media (min-width:761px){.mrow .mv,.mrow-note .mv,.mrow-note .mnote{flex:1 1 0}}
