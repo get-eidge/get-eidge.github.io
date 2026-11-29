@@ -302,6 +302,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     if(role){window.scramble&&!reduce?window.scramble(role,SC[i].t,300):role.textContent=SC[i].t;}
     if(!reduce)timer=setTimeout(()=>scene((si+1)%SC.length),SC[si].d||1000);}
   // intro: the eidge logo, as is, on the black stage
+  const morphImg=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='assets/brand/morph.webp?v=1';});
   const logoImg=new Promise(r=>{const im=new Image();im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>r(im));};im.onerror=()=>r(null);im.src='assets/brand/eidge-lg.png?v=2';});
   function edgeLine(e){if(e>1900){logo=null;return;}const a=Math.min(1,e/350)*(1-Math.max(0,Math.min(1,(e-1600)/300)));
     const cs=getComputedStyle(someEl);const t='I push every idea to the Edge';ctx.font='800 100px '+cs.fontFamily;const wd=ctx.measureText(t).width-.04*100*(t.length-1);
@@ -315,10 +316,13 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   const start=async()=>{size();const first=loadScene(0);if(reduce)await first;
     if(reduce){await scene(0,true);draw(performance.now());HT.classList.remove('hx-intro');return;}
     raf=requestAnimationFrame(loop);
-    const li=await logoImg;let L=li?whiteLogo(li):null,Lc=INK;const t0=performance.now();
-    if(L)logo=now=>{const e=now-t0;if(Lc!==INK){L=whiteLogo(li);Lc=INK;}if(e>1350){edgeLine(e-1350);return;}const a=Math.min(1,e/450)*(1-Math.max(0,Math.min(1,(e-1050)/300)));
+    const mi=await morphImg;const li=mi?null:await logoImg;let L=mi?whiteLogo(mi):(li?whiteLogo(li):null),Lc=INK;const t0=performance.now();
+    if(L&&mi)logo=now=>{const e=now-t0;if(Lc!==INK){L=whiteLogo(mi);Lc=INK;}if(e>2700){edgeLine(e-2700);return;}const a=Math.min(1,e/300)*(1-Math.max(0,Math.min(1,(e-2400)/300)));
+      const f=Math.max(0,Math.min(52,Math.round((e-500)/40))),fw=684,fh=178,sx=(f%8)*fw,sy=Math.floor(f/8)*fh;
+      const w=Math.min(W*(mob?.8:.42),fw*1.15*D),h=w*fh/fw;ctx.globalAlpha=a;ctx.drawImage(L,sx,sy,fw,fh,(W-w)/2+w*.095*f/52,(H-h)/2-h*.06,w,h);ctx.globalAlpha=1;};
+    else if(L)logo=now=>{const e=now-t0;if(Lc!==INK){L=whiteLogo(li);Lc=INK;}if(e>1350){edgeLine(e-1350);return;}const a=Math.min(1,e/450)*(1-Math.max(0,Math.min(1,(e-1050)/300)));
       const w=W*(mob?.62:.34),h=w*L.height/L.width;ctx.globalAlpha=a;ctx.drawImage(L,(W-w)/2,(H-h)/2-h*.06,w,h);ctx.globalAlpha=1;};
-    setTimeout(()=>{scene(0);HT.classList.remove('hx-intro');},3250);};
+    setTimeout(()=>{scene(0);HT.classList.remove('hx-intro');},mi?4600:3250);};
   size();(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
   const skip=()=>{if(si>=0)scene((si+1)%SC.length);};
   window.__hx={B:()=>B,wins:()=>wins.filter(w=>!w.out).map(w=>[w.x,w.y,w.w,w.h]),next:skip,W:()=>[W,H]};
@@ -335,3 +339,17 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     ul.style.animationDuration=(ul._dur*reps)+'s';});};
   fill();let w=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-w)<40)return;w=innerWidth;fill();});
   addEventListener('load',fill);})();
+
+// nav logo: 'sherif eid' -> 'eidge' morph (first visit per session, and on hover)
+(function(){const a=document.querySelector('.nav .logo');if(!a)return;const img=a.querySelector('img');if(!img)return;
+  const base=img.getAttribute('src').split('assets/')[0];const m=document.createElement('span');m.className='logo-m';m.setAttribute('aria-hidden','true');
+  m.style.setProperty('--sheet',"url('"+new URL(base+'assets/brand/morph.webp?v=1',location.href).href+"')");
+  const pre=new Image();pre.onload=()=>{img.style.display='none';a.appendChild(m);init();};pre.src=base+'assets/brand/morph.webp?v=1';
+  const N=52,set=f=>{m.style.webkitMaskPosition=m.style.maskPosition=((f%8)/7*100)+'% '+(Math.floor(f/8)/6*100)+'%';};
+  let cur=N,raf=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play=(from,to,done)=>{cancelAnimationFrame(raf);const t0=performance.now(),dir=to>from?1:-1,n=Math.abs(to-from);
+    const st=now=>{const k=Math.min(n,Math.floor((now-t0)/40));cur=from+dir*k;set(cur);if(k<n)raf=requestAnimationFrame(st);else if(done)done();};raf=requestAnimationFrame(st);};
+  function init(){set(N);if(reduce)return;let first=false;try{first=!sessionStorage.getItem('eidge-nav-morph');sessionStorage.setItem('eidge-nav-morph','1');}catch(e){}
+    if(first){set(0);setTimeout(()=>play(0,N),document.documentElement.classList.contains('hx-intro')?4700:600);}
+    a.addEventListener('mouseenter',()=>play(cur,0));a.addEventListener('mouseleave',()=>play(cur,N));}
+})();

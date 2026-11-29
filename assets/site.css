@@ -625,3 +625,8 @@ html[data-theme="cream"] .marks li:hover{background:rgba(255,255,255,.5)}
 .tile:has(img[src*="p030_0."]),.tile:has(img[src*="p034_4."]){cursor:default}
 .canvas .tile:has(img[src*="p030_0."]):hover img,.canvas .tile:has(img[src*="p034_4."]):hover img{transform:none}
 .p-nav .all{letter-spacing:0;word-spacing:.08em;font-weight:700}
+
+/* animated nav logo (sprite mask, follows text colour) */
+.nav .logo .logo-m{display:block;height:46px;aspect-ratio:684/178;margin-left:calc(-46px*684/178*.067);background:currentColor;
+  -webkit-mask:var(--sheet) 0 0/800% 700% no-repeat;mask:var(--sheet) 0 0/800% 700% no-repeat}
+@media (max-width:860px){.nav .logo .logo-m{height:38px;margin-left:calc(-38px*684/178*.067)}}
