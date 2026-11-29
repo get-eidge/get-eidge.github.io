@@ -67,7 +67,7 @@ if(secs.length){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isInte
 
 // lightbox
 const lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');
-document.addEventListener('click',e=>{const z=e.target.closest('.zoomable,.tile');if(!z)return;const im=z.querySelector('img');if(!im||/(p030_0|p030_2|p034_4)\.webp/.test(im.getAttribute('src')))return;lbi.src=im.currentSrc||im.src;lb.classList.add('show');});
+document.addEventListener('click',e=>{const z=e.target.closest('.zoomable,.tile');if(!z)return;const im=z.querySelector('img');if(!im||/(p030_0|p034_4)\.webp/.test(im.getAttribute('src')))return;lbi.src=im.currentSrc||im.src;lb.classList.add('show');});
 lb.addEventListener('click',()=>lb.classList.remove('show'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('show');});
 
