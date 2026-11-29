@@ -194,7 +194,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
 (function(){const b=document.getElementById('themeBtn');if(!b)return;const H=document.documentElement;
   const T=['cream','dark'];
   const cur=()=>{const t=H.getAttribute('data-theme');return T.indexOf(t)<0?'cream':t;};
-  const sync=()=>{const d=cur()==='dark',n=d?'cream':'dark';b.dataset.next=n;b.setAttribute('role','switch');b.setAttribute('aria-checked',d?'true':'false');b.setAttribute('aria-label','Dark mode');const l=b.querySelector('.tb-t');if(l)l.textContent=d?'dark':'light';};
+  const sync=()=>{const d=cur()==='dark',n=d?'cream':'dark';b.dataset.next=n;b.setAttribute('role','switch');b.setAttribute('aria-checked',d?'true':'false');b.setAttribute('aria-label','Dark mode');const l=b.querySelector('.tb-t');if(l)l.textContent=d?'Light':'Dark';};
   if(T.indexOf(H.getAttribute('data-theme'))<0)H.setAttribute('data-theme','cream');sync();
   b.addEventListener('click',()=>{const n=b.dataset.next;H.classList.add('theme-anim');H.setAttribute('data-theme',n);try{localStorage.setItem('eidge-theme',n);}catch(e){}sync();setTimeout(()=>H.classList.remove('theme-anim'),600);});})();
 })();

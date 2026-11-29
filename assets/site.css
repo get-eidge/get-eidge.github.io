@@ -652,3 +652,11 @@ html[data-theme="dark"] .theme-btn .tb-ic:after{transform:translateX(18px);backg
 html[data-theme="dark"] .theme-btn:hover .tb-ic:after{transform:translateX(16px)}
 /* switch label: light / dark */
 .theme-btn .tb-t{display:inline;opacity:1;font:600 14px Inter,sans-serif;min-width:2.6em;text-align:right}
+/* switch v3: minimal, smaller */
+.theme-btn{gap:7px}
+.theme-btn .tb-t{font:500 13px Inter,sans-serif;min-width:0}
+.theme-btn .tb-ic{width:24px;height:13px;box-shadow:inset 0 0 0 1px var(--ink)}
+.theme-btn .tb-ic:after{left:3px;top:3px;width:7px;height:7px}
+.theme-btn:hover .tb-ic:after{transform:translateX(1px)}
+html[data-theme="dark"] .theme-btn .tb-ic:after{transform:translateX(11px)}
+html[data-theme="dark"] .theme-btn:hover .tb-ic:after{transform:translateX(10px)}
