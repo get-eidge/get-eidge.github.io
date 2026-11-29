@@ -624,3 +624,4 @@ html[data-theme="cream"] .marks li:hover{background:rgba(255,255,255,.5)}
 .nav.open .logo img{filter:invert(95%) sepia(7%) saturate(353%) hue-rotate(347deg) brightness(97%) contrast(92%)}
 .tile:has(img[src*="p030_0."]),.tile:has(img[src*="p034_4."]){cursor:default}
 .canvas .tile:has(img[src*="p030_0."]):hover img,.canvas .tile:has(img[src*="p034_4."]):hover img{transform:none}
+.p-nav .all{letter-spacing:0;word-spacing:.08em;font-weight:700}
