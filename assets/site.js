@@ -17,7 +17,7 @@ if(nameTxt){
   const nextRole=()=>{ri=(ri+1)%roles.length;scramble(role,roles[ri],700);};
   const staged=!!document.getElementById('hxBg');
   let timer=reduce||staged?null:setInterval(nextRole,2400);
-  if(!staged)document.getElementById('some').addEventListener('mouseenter',()=>{clearInterval(timer);nextRole();if(!reduce)timer=setInterval(nextRole,2400);});
+  if(!staged)document.getElementById('some').addEventListener('click',()=>{clearInterval(timer);nextRole();if(!reduce)timer=setInterval(nextRole,2400);});
   document.querySelectorAll('.h-svc li').forEach(li=>{const t=li.textContent;li.addEventListener('mouseenter',()=>scramble(li,t,450));});
   const edge=document.getElementById('edge');
   // dodge game: every time the cursor reaches "Edge" it runs to the other side
@@ -327,7 +327,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   const skip=()=>{if(si>=0)scene((si+1)%SC.length);};
   window.__hx={B:()=>B,wins:()=>wins.filter(w=>!w.out).map(w=>[w.x,w.y,w.w,w.h]),next:skip,W:()=>[W,H]};
   cv.parentElement.addEventListener('click',e=>{if(e.target.closest('a,button,.name,#edge'))return;skip();});
-  if(someEl)someEl.addEventListener('mouseenter',skip);
+
 })();
 
 // client marquee: repeat logos so each half is wider than the screen (no gaps on wide displays)
