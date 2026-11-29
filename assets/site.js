@@ -269,10 +269,10 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     const fs2=Math.max(11*D,fs*.42);ctx.font='500 '+Math.round(fs2)+'px Inter, sans-serif';const ls=wrap(c.sub,fs2,w-2*p);let y2=y+h-p-ls.length*fs2*1.25;for(const l of ls){ctx.fillText(l,x+p,y2);y2+=fs2*1.25;}}
   function cover(im,x,y,w,h,z){if(im.txt)return card(im,x,y,w,h);const s=Math.max(w/im.width,h/im.height)*z,iw=im.width*s,ih=im.height*s;const f=FOCUS[im.k]||[.5,.5];const ox=Math.min(0,Math.max(w-iw,w/2-f[0]*iw)),oy=Math.min(0,Math.max(h-ih,h/2-f[1]*ih));ctx.drawImage(im,x+ox,y+oy,iw,ih);}
   function slots(n){const P=pool(n),L=P[tpl%P.length];const C=mob?4:8,R=mob?4:3;
-    const rg=B.g;const cw=(B.w-(C-1)*B.g)/C;const rh=Math.min(cw*1.12,(B.h+B.cap-(R-1)*rg)/R);
+    const rg=B.g;const cw0=(B.w-(C-1)*B.g)/C;const rh=Math.min(cw0*1.12,(B.h+B.cap-(R-1)*rg)/R);const cw=Math.min(cw0,rh);const st=C>1?(B.w-cw)/(C-1):0;
     const gw=B.w,gh=R*rh+(R-1)*rg;const oy=B.y;
     const order=L.map((q,k)=>k).sort((a,b)=>L[b][2]-L[a][2]||L[a][0]-L[b][0]);
-    const out=new Array(L.length);order.forEach((k,rank)=>{const [c,r,z]=L[k];out[rank]=[Math.round(B.x+c*(cw+B.g)),Math.round(oy+r*(rh+rg)),Math.round(z*cw+(z-1)*B.g),Math.round(z*rh+(z-1)*rg)];});
+    const out=new Array(L.length);order.forEach((k,rank)=>{const [c,r,z]=L[k];out[rank]=[Math.round(B.x+c*st),Math.round(oy+r*(rh+rg)),Math.round(z*cw+(z-1)*B.g),Math.round(z*rh+(z-1)*rg)];});
     return out.slice(0,n).filter(Boolean);}
   function makeWin(rc,im,label,t0){const [x,y,w,h]=rc;
     const b=Math.max(Math.round(18*D),Math.round(Math.min(w,h)/6));const cols=Math.ceil(w/b),rows=Math.ceil(h/b);const bl=[];
