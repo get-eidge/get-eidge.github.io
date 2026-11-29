@@ -318,7 +318,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     const mi=await morphImg;const li=mi?null:await logoImg;let L=mi?whiteLogo(mi):(li?whiteLogo(li):null),Lc=INK;const t0=performance.now();
     if(L&&mi)logo=now=>{const e=now-t0;if(Lc!==INK){L=whiteLogo(mi);Lc=INK;}if(e>3900){edgeLine(e-3900);return;}const a=Math.min(1,e/300)*(1-Math.max(0,Math.min(1,(e-3600)/300)));
       const f=Math.max(0,Math.min(52,Math.round((e-500)/40))),fw=684,fh=178,sx=(f%8)*fw,sy=Math.floor(f/8)*fh;
-      const w=Math.min(W*(mob?.8:.42),fw*1.15*D),h=w*fh/fw;ctx.globalAlpha=a;ctx.drawImage(L,sx,sy,fw,fh,(W-w)/2+w*.095*f/52,(H-h)/2-h*.06,w,h);ctx.globalAlpha=1;};
+      const w=Math.min(W*(mob?.5:.22),fw*.62*D),h=w*fh/fw;ctx.globalAlpha=a;ctx.drawImage(L,sx,sy,fw,fh,(W-w)/2+w*.095*f/52,(H-h)/2-h*.06,w,h);ctx.globalAlpha=1;};
     else if(L)logo=now=>{const e=now-t0;if(Lc!==INK){L=whiteLogo(li);Lc=INK;}if(e>1350){edgeLine(e-1350);return;}const a=Math.min(1,e/450)*(1-Math.max(0,Math.min(1,(e-1050)/300)));
       const w=W*(mob?.62:.34),h=w*L.height/L.width;ctx.globalAlpha=a;ctx.drawImage(L,(W-w)/2,(H-h)/2-h*.06,w,h);ctx.globalAlpha=1;};
     setTimeout(()=>{scene(0);HT.classList.remove('hx-intro');},mi?5800:3250);};
