@@ -12,7 +12,7 @@ if(nameTxt){
   name.addEventListener('mouseenter',()=>scramble(nameTxt,"sherif",500));
   name.addEventListener('mouseleave',()=>scramble(nameTxt,"eidge",500));
   name.addEventListener('click',()=>scramble(nameTxt,nameTxt.textContent==="eidge"?"sherif":"eidge",500));
-  const roles=["Brand builder","Part-time fish","The intern","Art director","Bad joker","Netflix addict"];
+  const roles=["Brand Builder","Part-Time Fish","The Intern","Art Director","Bad Joker","Netflix Addict"];
   let ri=0;const role=document.getElementById('role');
   const nextRole=()=>{ri=(ri+1)%roles.length;scramble(role,roles[ri],700);};
   const staged=!!document.getElementById('hxBg');
@@ -202,15 +202,15 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
 (function(){const cv=document.getElementById('hxBg');if(!cv)return;let ctx=cv.getContext('2d');const HT=document.documentElement;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SC=[
-    {t:'Brand builder',d:2000,im:['me','b_ai','b_astote','b_gcgc','w:p029_0','w:p018_7'],c:['that’s me','packaging','identity','merch','digital','campaign']},
-    {t:'Graphic designer',d:2000,im:['g:social/bk-2','g:social/bk-3','g:social/shewins-1','g:social/roots-3|r'],c:[]},
-    {t:'AI buddy',d:2000,im:['v:ai_cloud','ai_claude','ai_squig'],c:[]},
-    {t:'Street photographer',im:['p67','p66','p70','p77'],c:[]},
-    {t:'History nerd',im:['p32','p24','p08','p15','p17','l03'],c:['old','stone','stories','light','patience','domes']},
+    {t:'Brand Builder',d:2000,im:['me','b_ai','b_astote','b_gcgc','w:p029_0','w:p018_7'],c:['that’s me','packaging','identity','merch','digital','campaign']},
+    {t:'Graphic Designer',d:2000,im:['g:social/bk-2','g:social/bk-3','g:social/shewins-1','g:social/roots-3|r'],c:[]},
+    {t:'AI Buddy',d:2000,im:['v:ai_cloud','ai_claude','ai_squig'],c:[]},
+    {t:'Street Photographer',im:['p67','p66','p70','p77'],c:[]},
+    {t:'History Nerd',im:['p32','p24','p08','p15','p17','l03'],c:['old','stone','stories','light','patience','domes']},
     {t:'Collector',im:['p73','l04','p48','l16'],c:[]},
     {t:'Calligrapher',d:2000,im:['l21','l23','l07'],c:[]},
-    {t:'Art snob',im:['p88','l18','p40','l22'],c:[]},
-    {t:'Part-time fish',im:['dive01','l19','l05'],c:[]}];
+    {t:'Art Snob',im:['p88','l18','p40','l22'],c:[]},
+    {t:'Part-Time Fish',im:['dive01','l19','l05'],c:[]}];
   // the user's grid variations: [col, row, size] on 8x3 (desktop) and 4x4 (phone); size 2 = a 2x2 block
   const LD=[
     [[0,0,2],[2,0,1],[3,1,1],[4,1,2],[6,1,1],[7,1,1]],
