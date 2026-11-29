@@ -665,3 +665,6 @@ html[data-theme="dark"] .theme-btn:hover .tb-ic:after{transform:translateX(10px)
 .sayhi b{font-weight:500;font-size:12px}
 /* motion: every two-up row splits on the same 50/50 column line */
 @media (min-width:761px){.mrow .mv,.mrow-note .mv,.mrow-note .mnote{flex:1 1 0}}
+/* "Selected clients" label above the client logos */
+.home-cv .mq-h{margin-top:clamp(36px,4vw,64px);margin-bottom:0}
+.home-cv .mq-h+.clients-mq{margin-top:clamp(18px,2.4vw,40px)}
