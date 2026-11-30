@@ -671,3 +671,4 @@ html[data-theme="dark"] .theme-btn:hover .tb-ic:after{transform:translateX(10px)
 .home-cv .sec-h.mq-h{font-size:clamp(26px,2.6vw,44px);letter-spacing:-.04em;line-height:1;margin-left:0}
 .bh-link{font-size:15px;font-weight:400;text-decoration-thickness:1px}
 .home-cv .sec-h.mq-h{font-size:15px;letter-spacing:0;line-height:1.6}
+.page-contact ~ .foot.slim{border-top:0}
