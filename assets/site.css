@@ -672,3 +672,7 @@ html[data-theme="dark"] .theme-btn:hover .tb-ic:after{transform:translateX(10px)
 .bh-link{font-size:15px;font-weight:400;text-decoration-thickness:1px}
 .home-cv .sec-h.mq-h{font-size:15px;letter-spacing:0;line-height:1.6}
 .page-contact ~ .foot.slim{border-top:0}
+/* CV link in nav */
+.nav-r .cv-link{font:500 13px Inter,sans-serif;display:inline-flex;align-items:center;gap:4px}
+.nav-r .cv-link b{font-weight:500;font-size:12px;transition:transform .25s var(--quart)}
+.nav-r .cv-link:hover b{transform:translateY(2px)}
