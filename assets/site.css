@@ -676,3 +676,5 @@ html[data-theme="dark"] .theme-btn:hover .tb-ic:after{transform:translateX(10px)
 .nav-r .cv-link{font:500 13px Inter,sans-serif;display:inline-flex;align-items:center;gap:4px}
 .nav-r .cv-link b{font-weight:500;font-size:12px;transition:transform .25s var(--quart)}
 .nav-r .cv-link:hover b{transform:translateY(2px)}
+.nav-r .cv-link{border:1px solid currentColor;border-radius:999px;padding:5px 12px;gap:5px;transition:background .2s,color .2s}
+.nav-r .cv-link:hover{background:var(--ink);color:var(--paper)}
