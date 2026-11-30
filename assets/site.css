@@ -678,3 +678,4 @@ html[data-theme="dark"] .theme-btn:hover .tb-ic:after{transform:translateX(10px)
 .nav-r .cv-link:hover b{transform:translateY(2px)}
 .nav-r .cv-link{border:1px solid currentColor;border-radius:999px;padding:5px 12px;gap:5px;transition:background .2s,color .2s}
 .nav-r .cv-link:hover{background:var(--ink);color:var(--paper)}
+.nav-r .cv-link{padding:5px 9px;gap:3px}
