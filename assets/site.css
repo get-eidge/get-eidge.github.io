@@ -679,4 +679,7 @@ html[data-theme="dark"] .theme-btn:hover .tb-ic:after{transform:translateX(10px)
 .nav-r .cv-link{border:1px solid currentColor;border-radius:999px;padding:5px 12px;gap:5px;transition:background .2s,color .2s}
 .nav-r .cv-link:hover{background:var(--ink);color:var(--paper)}
 .nav-r .cv-link{padding:5px 9px;gap:3px}
-.sms .sm{width:100%;max-width:1080px;margin-left:auto;margin-right:auto}
+/* social: titles left, designs right */
+@media (min-width:861px){.sms .sm{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,1080px);column-gap:clamp(24px,4vw,80px);align-items:start}
+.sms .sm-h{flex-direction:column;align-items:flex-start;gap:6px;margin:0;position:sticky;top:110px}
+.sms .sm-h p{text-align:left}}
