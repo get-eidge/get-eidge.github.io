@@ -684,3 +684,6 @@ html[data-theme="dark"] .theme-btn:hover .tb-ic:after{transform:translateX(10px)
 .sms .sm-h{flex-direction:column;align-items:flex-start;gap:6px;margin:0;position:sticky;top:110px}
 .sms .sm-h p{text-align:left}}
 @media (min-width:861px){.sms .sm-h{position:static}}
+/* depth prototype page only */
+@media (min-width:861px){html[data-depth] .depth-track{height:280vh;position:relative}html[data-depth] .depth-track>.hx3{position:sticky;top:0}
+html[data-depth] .h-big{transform-origin:12% 30%;will-change:transform,opacity}}

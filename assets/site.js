@@ -281,7 +281,10 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     return {x,y,w,h,b,bl,im,bm,label,t0,out:0};}
   function draw(now){ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
     ctx.font='500 '+Math.round((mob?11:12)*D)+'px Inter, sans-serif';ctx.textAlign='right';ctx.textBaseline='top';
-    for(const wv of wins){const e=now-wv.t0;if(e<0)continue;const z=1+Math.min(1,e/6000)*.035;
+    const DP=window.__dp||0,DK=[.62,.95,.5,.8,.4,.88,.7,.55,.9,.45];
+    const ord=wins.map((w,i)=>[i,w]);if(DP>0)ord.sort((a,b)=>DK[a[0]%DK.length]-DK[b[0]%DK.length]);
+    for(const [wi,wv] of ord){const e=now-wv.t0;if(e<0)continue;const z=1+Math.min(1,e/6000)*.035;
+      if(DP>0){const k=DK[wi%DK.length],sc=1/Math.max(.04,1-DP*k),cx=W/2,cy=H*.6;ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,(3.4-sc)/1.6));ctx.translate(cx+(wv.x+wv.w/2-cx)*(sc-1)*.25,cy);ctx.scale(sc,sc);ctx.translate(-cx,-cy);}
       ctx.save();ctx.beginPath();let flash=[];
       for(const k of wv.bl){let on,fl=false;
         if(wv.out){const eo=now-wv.out;on=eo<k.o;fl=k.f&&eo>=k.o-60&&eo<k.o;}else{on=e>k.a+60;fl=k.f&&e>k.a&&e<=k.a+60;}
@@ -289,10 +292,11 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
       ctx.clip();if(wv.bm){const zz=mob?1:z,dw=wv.w*zz,dh=wv.h*zz;ctx.drawImage(wv.bm,wv.x-(dw-wv.w)/2,wv.y-(dh-wv.h)/2,dw,dh);}else if(wv.im)cover(wv.im,wv.x,wv.y,wv.w,wv.h,z);ctx.restore();
       ctx.fillStyle=INK;for(const k of flash)ctx.fillRect(wv.x+k.x,wv.y+k.y,Math.min(wv.b,wv.w-k.x),Math.min(wv.b,wv.h-k.y));
       const la=wv.out?Math.max(0,1-(now-wv.out)/250):Math.max(0,Math.min(1,(e-450)/350));
-      if(false){ctx.globalAlpha=la;ctx.fillStyle=INK;ctx.fillText(wv.label,wv.x+wv.w,wv.y+wv.h+Math.round(6*D));ctx.globalAlpha=1;}}
+      if(false){ctx.globalAlpha=la;ctx.fillStyle=INK;ctx.fillText(wv.label,wv.x+wv.w,wv.y+wv.h+Math.round(6*D));ctx.globalAlpha=1;}
+      if(DP>0)ctx.restore();}
     if(logo)logo(now);}
   let force=true;const busy=now=>force||logo||wins.some(w=>!w.out&&w.im&&w.im.vid)||wins.some(w=>w.out?now-w.out<420:now-w.t0<(mob?700:6100));
-  function loop(now){if(visible&&busy(now)){draw(now);force=false;}raf=requestAnimationFrame(loop);}
+  function loop(now){if(window.__dpc){window.__dpc=false;force=true;}if(visible&&busy(now)){draw(now);force=false;}raf=requestAnimationFrame(loop);}
   async function scene(i,instant){clearTimeout(timer);const ims=await loadScene(i);loadScene((i+1)%SC.length);loadScene((i+2)%SC.length);
     const now=performance.now();for(const w of wins)if(!w.out)w.out=now;const old=wins.filter(w=>w.out);
     size();si=i;const n=(mob?LM:LD).length;tpl=i===0?0:(tpl+1)%n;
@@ -300,7 +304,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     const nw=sl.map((rc,k)=>makeWin(rc,ims[k],SC[i].c[k],instant?now-5000:t0+k*25));
     wins=old.concat(nw);setTimeout(()=>{wins=wins.filter(w=>!w.out);},420);
     if(role){window.scramble&&!reduce?window.scramble(role,SC[i].t,300):role.textContent=SC[i].t;}
-    if(!reduce)timer=setTimeout(()=>scene((si+1)%SC.length),2000);}
+    if(!reduce)timer=setTimeout(function nx(){if((window.__dp||0)>.01){timer=setTimeout(nx,400);return;}scene((si+1)%SC.length);},2000);}
   // intro: the eidge logo, as is, on the black stage
   const morphImg=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='assets/brand/morph.webp?v=1';});
   const logoImg=new Promise(r=>{const im=new Image();im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>r(im));};im.onerror=()=>r(null);im.src='assets/brand/eidge-lg.png?v=2';});
