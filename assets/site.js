@@ -284,7 +284,10 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     const DP=window.__dp||0,DK=[.62,.95,.5,.8,.4,.88,.7,.55,.9,.45];
     const ord=wins.map((w,i)=>[i,w]);if(DP>0)ord.sort((a,b)=>DK[a[0]%DK.length]-DK[b[0]%DK.length]);
     for(const [wi,wv] of ord){const e=now-wv.t0;if(e<0)continue;const z=1+Math.min(1,e/6000)*.035;
-      if(DP>0){const k=DK[wi%DK.length],sc=1/Math.max(.04,1-DP*k),cx=W/2,cy=H*.6;ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,(3.4-sc)/1.6));ctx.translate(cx+(wv.x+wv.w/2-cx)*(sc-1)*.25,cy);ctx.scale(sc,sc);ctx.translate(-cx,-cy);}
+      if(DP>0){const k=DK[wi%DK.length],cx=W/2,cy=H*.6;let sc,al;
+        if(window.__dmode){const u=wv.out?Math.min(1,DP+.5):DP;if(u>=.35){sc=1/Math.max(.04,1-((u-.35)/.65)*k*.97);al=(3.4-sc)/1.6;}else{sc=1/(1+((.35-u)/.35)*k*1.6);al=.15+.85*(u/.35);}}
+        else{sc=1/Math.max(.04,1-DP*k);al=(3.4-sc)/1.6;}
+        ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,al));ctx.translate(cx+(wv.x+wv.w/2-cx)*(sc-1)*.25,cy);ctx.scale(sc,sc);ctx.translate(-cx,-cy);}
       ctx.save();ctx.beginPath();let flash=[];
       for(const k of wv.bl){let on,fl=false;
         if(wv.out){const eo=now-wv.out;on=eo<k.o;fl=k.f&&eo>=k.o-60&&eo<k.o;}else{on=e>k.a+60;fl=k.f&&e>k.a&&e<=k.a+60;}
@@ -304,7 +307,8 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     const nw=sl.map((rc,k)=>makeWin(rc,ims[k],SC[i].c[k],instant?now-5000:t0+k*25));
     wins=old.concat(nw);setTimeout(()=>{wins=wins.filter(w=>!w.out);},420);
     if(role){window.scramble&&!reduce?window.scramble(role,SC[i].t,300):role.textContent=SC[i].t;}
-    if(!reduce)timer=setTimeout(function nx(){if((window.__dp||0)>.01){timer=setTimeout(nx,400);return;}scene((si+1)%SC.length);},2000);}
+    if(!reduce&&!window.__dmode)timer=setTimeout(function nx(){if((window.__dp||0)>.01){timer=setTimeout(nx,400);return;}scene((si+1)%SC.length);},2000);}
+  window.__scene=i=>{if(i!==si)scene(i,true);};window.__nScenes=SC.length;
   // intro: the eidge logo, as is, on the black stage
   const morphImg=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='assets/brand/morph.webp?v=1';});
   const logoImg=new Promise(r=>{const im=new Image();im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>r(im));};im.onerror=()=>r(null);im.src='assets/brand/eidge-lg.png?v=2';});
