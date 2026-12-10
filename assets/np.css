@@ -140,3 +140,13 @@ html[data-theme=dark] .np .np-logos img{filter:grayscale(1) invert(1)}
 .np #recognition .ribwrap{display:block;width:max-content}
 .np .np-logos{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (min-width:901px){.np .np-logos img{max-width:min(70%,calc((100vw - 2*var(--m,5vw) - 200px)/6*.7))}}
+/* client logos: the old site's per-logo optical sizes, in 3 columns */
+.np .np-logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,24px) 24px}
+.np .np-logos li{width:clamp(150px,16.6vw,240px);aspect-ratio:1.6;display:flex;align-items:center;justify-content:center;justify-self:center}
+.np .np-logos img,html[data-theme=dark] .np .np-logos img{width:auto;max-width:72%!important;max-height:none;margin:0;object-fit:contain;filter:none}
+html[data-theme=dark] .np .np-logos img{filter:brightness(0) invert(1)}
+@media (max-width:700px){.np .np-logos li{width:100%}}
+/* same spacing as the old strip: cells side by side (no gap), rows 8–24px apart */
+.np .np-logos{--cw:clamp(150px,16.6vw,240px);grid-template-columns:repeat(3,var(--cw));column-gap:0;row-gap:clamp(8px,1.5vw,24px);justify-content:start;margin-inline-start:clamp(24px,4.5vw,90px)}
+.np .np-logos li{width:var(--cw)}
+@media (max-width:700px){.np .np-logos{grid-template-columns:repeat(3,minmax(0,1fr));margin-inline-start:0}.np .np-logos li{width:100%}}

@@ -1,9 +1,9 @@
 (function(){
 const $=id=>document.getElementById(id),root=document.documentElement;
-const clients=[["burger-king","Burger King"],["qatar-foundation","Qatar Foundation"],["qatar-museums","Qatar Museums"],["doha-bank","Doha Bank"],["alrajhi-group","Al Rajhi Group"],["mobily","Mobily"],["talaat-moustafa-group","Talaat Moustafa Group"],["cinnabon","Cinnabon"],["dar-alseha-hospital","Dar Alseha Hospital"],["kimmco-isover","Kimmco Isover"],["almadinah-chamber","Almadinah Almunawarah Chamber"],["hrsd","Ministry of Human Resources"]];
+const clients=[["burger-king","Burger King",64],["qatar-foundation","Qatar Foundation",53.2],["qatar-museums","Qatar Museums",54.4],["doha-bank","Doha Bank",31.6],["alrajhi-group","Al Rajhi Group",50.9],["mobily","Mobily",64],["talaat-moustafa-group","Talaat Moustafa Group",64],["cinnabon","Cinnabon",35.9],["dar-alseha-hospital","Dar Alseha Hospital",62.8],["kimmco-isover","Kimmco Isover",21.1],["almadinah-chamber","Almadinah Almunawarah Chamber",39.4],["hrsd","Ministry of Human Resources",34.5]];
 const work=[["qinwan","p033_0","Qinwan"],["rajhia-dates","p027_0","Rajhia Dates"],["troya","p013_0","Troya"],["rajh-endowment","p037_0","Rajh Endowment"]];
 if($("grid"))$("grid").innerHTML=work.map(([s,t,n],i)=>`<a class="np-card" href="/work/${s}" data-r style="--i:${i%2}"><div class="img"><img src="/assets/thumb/${t}.webp" alt="${n} — brand identity by Sherif Eid" loading="lazy"></div><div class="cap"><span>${n}</span><span>Branding</span></div></a>`).join("");
-if($("logos"))$("logos").innerHTML=clients.map(([f,n],i)=>`<li data-r style="--i:${i%6}"><img src="/assets/clients/${f}.webp" alt="${n}" loading="lazy"></li>`).join("");
+if($("logos"))$("logos").innerHTML=clients.map(([f,n,h],i)=>`<li data-r style="--i:${i%3}"><img src="/assets/clients/${f}.webp" alt="${n}" loading="lazy" style="height:${h}%"></li>`).join("");
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 try{localStorage.removeItem("lang")}catch(e){}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
