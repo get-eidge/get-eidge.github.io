@@ -25,7 +25,7 @@ const im=new Image();im.onload=()=>{
     const f=Math.max(0,Math.min(52,Math.round((e-500)/40))),fw=684,fh=178,sx=(f%8)*fw,sy=Math.floor(f/8)*fh;
     const w=Math.min(W*(mob?.5:.22),fw*.62*D),h=w*fh/fw;ctx.globalAlpha=a;ctx.drawImage(L,sx+2,sy+1,fw-4,fh-2,(W-w)/2+w*.095*f/52,(H-h)/2-h*.06,w,h);ctx.globalAlpha=1;
     if(e>3700){done();return;}requestAnimationFrame(fr);})(t0);
-};im.onerror=done;im.src="/assets/brand/morph.webp?v=1";
+};im.onerror=done;im.src="/assets/brand/morph.webp?v=2";
 setTimeout(()=>{if(ov.isConnected)done()},6000);
 })();
 // home hero: split titles + looping project reveal (corner clip from bottom-left, slow zoom)

@@ -310,8 +310,8 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     if(!reduce&&!window.__dmode)timer=setTimeout(function nx(){if((window.__dp||0)>.01){timer=setTimeout(nx,400);return;}scene((si+1)%SC.length);},2000);}
   window.__scene=i=>{if(i!==si)scene(i,true);};window.__nScenes=SC.length;
   // intro: the eidge logo, as is, on the black stage
-  const morphImg=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='assets/brand/morph.webp?v=1';});
-  const logoImg=new Promise(r=>{const im=new Image();im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>r(im));};im.onerror=()=>r(null);im.src='assets/brand/eidge-lg.png?v=2';});
+  const morphImg=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='assets/brand/morph.webp?v=2';});
+  const logoImg=new Promise(r=>{const im=new Image();im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>r(im));};im.onerror=()=>r(null);im.src='assets/brand/eidge-lg.png?v=3';});
   function edgeLine(e){if(e>1900){logo=null;return;}const a=Math.min(1,e/350)*(1-Math.max(0,Math.min(1,(e-1600)/300)));
     const cs=getComputedStyle(someEl);const t='I push every idea to the Edge';ctx.font='800 100px '+cs.fontFamily;const wd=ctx.measureText(t).width-.04*100*(t.length-1);
     const fs=Math.round(Math.min(W*.86/wd*100,(mob?17:20)*D));ctx.font='700 '+fs+'px '+cs.fontFamily;ctx.textBaseline='middle';const ls=-.01*fs;
@@ -352,8 +352,8 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
 // nav logo: 'sherif eid' -> 'eidge' morph (first visit per session, and on hover)
 (function(){const a=document.querySelector('.nav .logo');if(!a)return;const img=a.querySelector('img');if(!img)return;
   const base=img.getAttribute('src').split('assets/')[0];const m=document.createElement('span');m.className='logo-m';m.setAttribute('aria-hidden','true');
-  m.style.setProperty('--sheet',"url('"+new URL(base+'assets/brand/morph.webp?v=1',location.href).href+"')");
-  const pre=new Image();pre.onload=()=>{img.style.display='none';a.appendChild(m);init();};pre.src=base+'assets/brand/morph.webp?v=1';
+  m.style.setProperty('--sheet',"url('"+new URL(base+'assets/brand/morph.webp?v=2',location.href).href+"')");
+  const pre=new Image();pre.onload=()=>{img.style.display='none';a.appendChild(m);init();};pre.src=base+'assets/brand/morph.webp?v=2';
   const N=52,set=f=>{m.style.webkitMaskPosition=m.style.maskPosition=((f%8)/7*100)+'% '+(Math.floor(f/8)/6*100)+'%';};
   let cur=N,raf=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const play=(from,to,done)=>{cancelAnimationFrame(raf);const t0=performance.now(),dir=to>from?1:-1,n=Math.abs(to-from);
