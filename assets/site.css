@@ -766,3 +766,7 @@ main.is-work .ed-stack .ed{margin-inline:calc(-1 * (var(--m) + var(--ind)));padd
 main.page-contact{--ind:clamp(24px,4.5vw,90px)}
 main.page-contact>section{padding-left:calc(var(--m) + var(--ind))!important;padding-right:calc(var(--m) + var(--ind))!important}
 @media (max-width:760px){main.page-contact{--ind:0px}}
+/* Next link aligned to the same right edge as the content */
+main{--ind:clamp(24px,4.5vw,90px)}
+main .pg-next{padding-left:calc(var(--m) + var(--ind))!important;padding-right:calc(var(--m) + var(--ind))!important}
+@media (max-width:760px){main .pg-next{padding-left:var(--m)!important;padding-right:var(--m)!important}}
