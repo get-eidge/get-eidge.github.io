@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Sherif Eid (eidge)</title>
+<meta name="description" content="Sherif Eid (eidge) designs brand identities for institutions across the Gulf and Egypt — Doha Bank, Qatar Museums, Burger King, Talaat Moustafa Group and more.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://eidge.me/about">
+<link rel="alternate" hreflang="en" href="https://eidge.me/">
+<link rel="alternate" hreflang="ar" href="https://eidge.me/?lang=ar">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eidge.me/">
+<meta property="og:title" content="Sherif Eid — eidge™ | Brand identities for the Gulf & Egypt">
+<meta property="og:description" content="Brand identities for institutions across the Gulf and Egypt. Cairo-based.">
+<meta property="og:image" content="https://eidge.me/assets/og/eidge-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sherif Eid","alternateName":"eidge","jobTitle":"Brand Identity Designer","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"url":"https://eidge.me/","sameAs":["https://www.behance.net/sherif-eid","https://www.instagram.com/sherif.eid"]}</script>
+<style>
+/* Minimal: one family (Inter, as on the current site), one ink, paper, whitespace. No accent colour, no boxes. */
+:root{color-scheme:light dark;--paper:light-dark(#F7F7F6,#111110);--ink:light-dark(#0E0E0E,#EDEDEA);--muted:light-dark(#6B6A64,#8E8D88);--rule:light-dark(#E4E3DF,#262624);
+--font:Inter,"Helvetica Neue",Helvetica,Arial,"IBM Plex Sans Arabic","Geeza Pro",sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+:lang(ar) body{line-height:1.8;font-size:17px}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:max(5vw,20px)}
+section{padding-block:clamp(80px,12vw,160px)}
+.small{font-size:13px;color:var(--muted)}
+.h2{font-weight:500;font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.025em;margin:0;max-width:20ch}
+:lang(ar) .h2,:lang(ar) h1{letter-spacing:0;line-height:1.35}
+.link{display:inline-flex;gap:.4em;border-bottom:1px solid currentColor;padding-bottom:2px;transition:opacity .2s}.link:hover{opacity:.55}
+[dir=rtl] .arr{display:inline-block;transform:scaleX(-1)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+[data-r]{opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+[data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}[data-r]{opacity:1;transform:none}}
+
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;gap:32px;height:64px}
+.logo img{height:22px;width:auto}
+:root[data-theme=dark] .logo img{filter:invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img{filter:invert(1)}}
+header nav{display:flex;align-items:center;gap:28px;margin-inline-start:auto;font-size:14px}
+header nav a,header button{color:var(--muted);transition:color .2s}header nav a:hover,header button:hover{color:var(--ink)}
+header button{background:none;border:0;padding:8px 0;font:inherit;font-size:14px;cursor:pointer}
+@media (max-width:640px){.hide-sm{display:none}header nav{gap:20px}}
+
+.hero{padding-block:clamp(72px,12vw,160px) clamp(48px,6vw,80px)}
+h1{font-weight:500;font-size:clamp(40px,6.4vw,88px);line-height:1.02;letter-spacing:-.04em;margin:0;max-width:15ch;text-wrap:balance}
+.hero p{max-width:44ch;color:var(--muted);font-size:18px;margin:32px 0 40px}
+.hero-img{margin-top:clamp(56px,8vw,112px);aspect-ratio:16/8;overflow:hidden;border-radius:4px;background:var(--rule)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 24px;margin-top:64px}
+.card .img{aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:var(--rule)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.card:hover img{transform:scale(1.02)}
+.card .cap{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:15px}
+.card .cap span:last-child{color:var(--muted)}
+.more{margin-top:64px}
+@media (max-width:700px){.grid{grid-template-columns:1fr;gap:48px}}
+
+.logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:56px 40px;margin:64px 0 0;padding:0;list-style:none;align-items:center}
+.logos img{max-height:40px;max-width:70%;width:auto;margin-inline:auto;filter:grayscale(1);opacity:.55;transition:opacity .3s}
+.logos li:hover img{opacity:1}
+:root[data-theme=dark] .logos img{filter:grayscale(1) invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logos img{filter:grayscale(1) invert(1)}}
+@media (max-width:900px){.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:64px 0 0;padding:0;list-style:none}
+.cols li{border-top:1px solid var(--rule);padding-top:20px}
+.cols b{font-weight:500;display:block;margin-bottom:8px}
+.cols p{margin:0;color:var(--muted);max-width:34ch}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+.about p{margin:0 0 24px;font-size:18px;max-width:46ch}
+.about .small{font-size:15px;line-height:1.9}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+
+.contact .big{display:inline-block;font-weight:500;font-size:clamp(36px,6vw,80px);line-height:1.05;letter-spacing:-.04em;margin-top:24px;transition:opacity .2s}
+.contact .big:hover{opacity:.55}
+:lang(ar) .contact .big{letter-spacing:0;line-height:1.3}
+
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:40px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+footer nav{display:flex;gap:20px}footer a:hover{color:var(--ink)}
+.about-hero{padding:0;margin:0}.about-hero iframe{display:block;width:100%;height:calc(100svh - 64px);min-height:540px;border:0;background:var(--paper)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="eidge — home"><img src="/assets/brand/eidge.png" alt="eidge" width="57" height="22"></a>
+    <nav aria-label="Primary">
+      <a href="/#work" data-en="Work" data-ar="الأعمال">Work</a>
+      <a href="/about" class="hide-sm" aria-current="page" data-en="About" data-ar="عنّي">About</a>
+      <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+      <button id="lang" type="button" aria-label="التبديل إلى العربية">ع</button>
+      <button id="theme" type="button" data-en="Dark" data-ar="داكن">Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="about-hero" aria-label="Sometimes"><iframe src="/sometimes" title="Sometimes — Sherif Eid" loading="eager"></iframe></section>
+<section class="wrap" id="about" style="padding-top:clamp(72px,12vw,160px)" >
+  <div class="about">
+    <h1 class="h2" data-r data-en="About me" data-ar="عنّي">About me</h1>
+    <div data-r style="--i:1">
+      <p data-en="You can call me eidge. My work starts from Arabic calligraphy, historic streets and old collections — so the identities feel rooted, not imported." data-ar="ممكن تقولّي eidge. شغلي بيبدأ من الخط العربي والشوارع القديمة والمقتنيات — عشان كده الهويات بتحس إنها نابعة من المكان، مش مستوردة.">You can call me eidge. My work starts from Arabic calligraphy, historic streets and old collections — so the identities feel rooted, not imported.</p>
+      <p class="small" data-en="Branding, art direction, type design, packaging, editorial, motion. Featured on Behance six times." data-ar="هوية بصرية، إدارة فنية، تصميم خطوط، تغليف، إديتوريال، موشن. مختار على Behance ست مرات.">Branding, art direction, type design, packaging, editorial, motion. Featured on Behance six times.</p>
+      <a class="link" href="/Sherif-Eid-CV.pdf"><span data-en="Download CV" data-ar="حمّل الـ CV">Download CV</span><span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="process" style="padding-top:0">
+  <h2 class="h2" data-r data-en="How we'll work" data-ar="هنشتغل إزاي">How we'll work</h2>
+  <ol class="cols">
+    <li data-r><b data-en="1 — Discover" data-ar="١ — الاكتشاف">1 — Discover</b><p data-en="We study your audience and competitors and agree on what the brand must say." data-ar="نفهم جمهورك ومنافسينك، ونتفق البراند لازم يقول إيه.">We study your audience and competitors and agree on what the brand must say.</p></li>
+    <li data-r style="--i:1"><b data-en="2 — Define" data-ar="٢ — التصميم">2 — Define</b><p data-en="Logo, bilingual type, colour and visual language, tested on real applications." data-ar="اللوجو، والخطوط بالعربي والإنجليزي، والألوان — متجرّبين على تطبيقات حقيقية.">Logo, bilingual type, colour and visual language, tested on real applications.</p></li>
+    <li data-r style="--i:2"><b data-en="3 — Deliver" data-ar="٣ — التسليم">3 — Deliver</b><p data-en="Guidelines, master files and templates your team can use without me." data-ar="دليل هوية وملفات وتمبليتس، فريقك يستخدمها من غيري.">Guidelines, master files and templates your team can use without me.</p></li>
+  </ol>
+</section>
+<section class="wrap contact" id="contact" style="padding-top:0">
+  <p class="small" data-en="Have a project?" data-ar="عندك مشروع؟">Have a project?</p>
+  <a class="big" href="https://wa.me/201127870222" target="_blank" rel="noopener"><span data-en="Say hi on WhatsApp" data-ar="كلّمني على واتساب">Say hi on WhatsApp</span> <span class="arr" aria-hidden="true">→</span></a>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sherif Eid — eidge™</span>
+    <nav aria-label="Social"><a href="https://www.behance.net/sherif-eid">Behance</a><a href="https://www.instagram.com/sherif.eid">Instagram</a><a href="https://wa.me/201127870222">WhatsApp</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const clients=[["burger-king","Burger King"],["qatar-foundation","Qatar Foundation"],["qatar-museums","Qatar Museums"],["doha-bank","Doha Bank"],["alrajhi-group","Al Rajhi Group"],["mobily","Mobily"],["talaat-moustafa-group","Talaat Moustafa Group"],["cinnabon","Cinnabon"],["dar-alseha-hospital","Dar Alseha Hospital"],["kimmco-isover","Kimmco Isover"],["almadinah-chamber","Almadinah Almunawarah Chamber"],["hrsd","Ministry of Human Resources"]];
+const work=[["qinwan","p033_0","Qinwan"],["rajhia-dates","p027_0","Rajhia Dates"],["troya","p013_0","Troya"],["rajh-endowment","p037_0","Rajh Endowment"]];
+const $=id=>document.getElementById(id);
+if($("grid"))$("grid").innerHTML=work.map(([s,t,n],i)=>`<a class="card" href="/work/${s}" data-r style="--i:${i%2}"><div class="img"><img src="/assets/thumb/${t}.webp" alt="${n} — brand identity by Sherif Eid" loading="lazy"></div><div class="cap"><span>${n}</span><span data-en="Branding" data-ar="هوية بصرية">Branding</span></div></a>`).join("");
+if($("logos"))$("logos").innerHTML=clients.map(([f,n],i)=>`<li data-r style="--i:${i%6}"><img src="/assets/clients/${f}.webp" alt="${n}" loading="lazy"></li>`).join("");
+
+const root=document.documentElement;
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function setLang(l){
+  root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-en]").forEach(el=>{el.innerHTML=el.dataset[l]});
+  $("lang").textContent=l==="ar"?"EN":"ع";
+  $("lang").setAttribute("aria-label",l==="ar"?"Switch to English":"التبديل إلى العربية");
+  store.set("lang",l);
+}
+const q=new URLSearchParams(location.search).get("lang");
+if((q||store.get("lang")||((navigator.language||"").startsWith("ar")?"ar":"en"))==="ar")setLang("ar");
+$("lang").addEventListener("click",()=>setLang(root.lang==="ar"?"en":"ar"));
+
+const t=store.get("theme")||({dark:"dark",cream:"light"})[store.get("eidge-theme")];if(t)root.dataset.theme=t;
+$("theme").addEventListener("click",()=>{
+  const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  root.dataset.theme=dark?"light":"dark";store.set("theme",root.dataset.theme);store.set("eidge-theme",root.dataset.theme==="dark"?"dark":"cream");document.querySelectorAll("iframe").forEach(f=>{try{f.contentWindow.postMessage("theme","*")}catch(e){}});
+});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll("[data-r]").forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
