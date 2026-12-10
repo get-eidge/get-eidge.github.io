@@ -748,3 +748,5 @@ html[data-depth] .h-big{transform-origin:12% 30%;will-change:transform,opacity}}
  .nav .subnav{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .3s cubic-bezier(.16,1,.3,1),visibility .25s}
  .nav .subnav.is-on,.nav.sub-open .subnav{opacity:1;visibility:visible;transform:none}
 }
+.nav .nw-dd{display:none!important}
+@media (max-width:860px){.nav .nw-dd{display:flex!important}}
