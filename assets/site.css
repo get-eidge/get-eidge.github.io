@@ -707,3 +707,7 @@ html[data-depth] .h-big{transform-origin:12% 30%;will-change:transform,opacity}}
  .ed-stack .ed-pages .pg{scroll-snap-align:start}
 }
 @media (prefers-reduced-motion:reduce){.ed-stack .ed{position:relative;top:auto}}
+.ed-tab span:nth-child(2),.ed-tab span:last-child{visibility:hidden}
+.ed-stack .ed-t{row-gap:6px;margin:0 0 clamp(16px,1.8vw,26px)}
+.ed-stack .ed-t h3{line-height:1}
+.ed-stack .ed-sub{line-height:1.2}
