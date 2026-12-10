@@ -201,3 +201,23 @@ html[data-theme=dark] .np .np-logos img{filter:brightness(0) invert(1)}
 .np{--blk:calc(4 * clamp(150px,16.6vw,240px))}
 .np #about .np-body,.np #process .cols{max-width:min(100%,var(--blk));margin-inline:auto}
 @media (max-width:700px){.np #about .np-body,.np #process .cols{max-width:100%}}
+/* mobile hero: both titles on one line each (fitted), tagline as one line under the image */
+@media (max-width:767px){
+ .np .hh-t{white-space:nowrap;text-wrap:nowrap;line-height:.9}
+ .np .hh-media{order:2}
+ .np .hh-base{order:3;position:static;transform:none;display:flex;justify-content:center;gap:.3em;width:100%;font-size:15px;margin-top:-2svw}
+ .np .hh-base .is-l,.np .hh-base .is-r{grid-column:auto;text-align:center}
+ .np .hh-t.is-bot{order:4}
+ .np .hh{min-height:auto}
+ .np .hh-in{padding-block:104px 24px}
+}
+/* mobile: one left edge for everything (page margin), logo grid inside it */
+@media (max-width:700px){
+ .np{--ind:0px}
+ .np #clients .np-caps,.np #recognition>*,.np #contact>*,.np #about .np-caps,.np #process .np-caps{margin-inline-start:0}
+ .np .np-logos{margin-inline:0;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0}
+ .np .np-logos li{width:100%}
+ .np .np-logos img{max-width:80%!important}
+ .np #clients .np-logos li:nth-child(3n+1){justify-content:flex-start}
+ .np #clients .np-logos li:nth-child(3n){justify-content:flex-end}
+}

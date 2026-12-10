@@ -36,7 +36,7 @@ hh.querySelectorAll('[data-split]').forEach(t=>{let k=0;const words=t.textConten
   t.innerHTML=words.map(w=>'<span class="w">'+[...w].map(ch=>'<span class="m"><span class="l" style="--k:'+(k++)+'">'+ch+'</span></span>').join('')+'</span>').join(' ');});
 // fit: one line on desktop, the long bottom title spans ~94% of the width; both share its size
 const tt=[...hh.querySelectorAll('.hh-t')],bot=hh.querySelector('.hh-t.is-bot');
-const fit=()=>{if(innerWidth<768){tt.forEach(t=>t.style.fontSize='');return;}tt.forEach(t=>t.style.fontSize='100px');const w=bot.scrollWidth,W=hh.querySelector('.hh-in').clientWidth*.94;const fs=Math.max(40,Math.min(100*W/w,innerHeight*.15,W*.075));tt.forEach(t=>t.style.fontSize=fs+'px');};
+const fit=()=>{tt.forEach(t=>t.style.fontSize='100px');const w=bot.scrollWidth,W=hh.querySelector('.hh-in').clientWidth*.94;const fs=Math.max(40,Math.min(100*W/w,innerHeight*.15,W*.075));tt.forEach(t=>t.style.fontSize=fs+'px');};
 fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
 const media=document.getElementById('hhMedia'),figs=[...media.querySelectorAll('.hh-fig')],base=figs[0].querySelector('img'),rest=figs.slice(1),N=rest.length;
 const setC=(f,c)=>f.style.setProperty('--c',c),setS=(im,s)=>im.style.setProperty('--s',s);
