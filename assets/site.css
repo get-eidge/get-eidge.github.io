@@ -722,3 +722,23 @@ html[data-depth] .h-big{transform-origin:12% 30%;will-change:transform,opacity}}
 .page-about .hx3 .hx-meta{left:calc(var(--m) + var(--ind));right:calc(var(--m) + var(--ind))}
 .page-about .hx3 .h-big{left:calc(var(--m) + var(--ind));right:calc(var(--m) + var(--ind))}
 @media (max-width:760px){.page-about{--ind:0px}}
+/* Work: one nav item with a dropdown + a secondary nav on work pages */
+.nav .nw{position:relative;display:flex}
+.nav .nw-dd{position:absolute;top:100%;left:50%;transform:translate(-50%,6px);display:flex;flex-direction:column;gap:2px;padding:12px 16px;background:var(--paper);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:0;min-width:150px;opacity:0;visibility:hidden;transition:opacity .2s,transform .25s cubic-bezier(.16,1,.3,1),visibility .2s;pointer-events:auto}
+.nav .nw::after{content:"";position:absolute;left:-10px;right:-10px;top:100%;height:12px}
+.nav .nw:hover .nw-dd,.nav .nw:focus-within .nw-dd{opacity:1;visibility:visible;transform:translate(-50%,10px)}
+.nav .nw-dd a{display:block;font-size:14px;font-weight:500;padding:5px 0;opacity:.7;white-space:nowrap}
+.nav .nw-dd a:hover,.nav .nw-dd a.on{opacity:1}
+.nav .nw-dd a.on{text-decoration:line-through;text-decoration-thickness:2px}
+.nav .subnav{grid-column:1/-1;justify-self:center;display:flex;gap:clamp(14px,2vw,30px);font-size:13px;font-weight:500;margin-top:-4px;pointer-events:auto}
+.nav .subnav a{opacity:.55;transition:opacity .2s}
+.nav .subnav a:hover,.nav .subnav a.on{opacity:1}
+.nav .subnav a.on{text-decoration:line-through;text-decoration-thickness:1.5px}
+@media (max-width:860px){
+ .nav .subnav{display:none}
+ .nav .nw{flex-direction:column}
+ .nav .nw-dd{position:static;transform:none;opacity:1;visibility:visible;background:none;border:0;padding:0 0 6px 4px;color:inherit;min-width:0}
+ .nav .nw:hover .nw-dd,.nav .nw:focus-within .nw-dd{transform:none}
+ .nav .nw-dd a{font-size:clamp(20px,6vw,30px);font-weight:700;letter-spacing:-.03em;padding:2px 0}
+ .nav .nw::after{display:none}
+}
