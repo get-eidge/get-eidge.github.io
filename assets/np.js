@@ -43,7 +43,7 @@ const setC=(f,c)=>f.style.setProperty('--c',c),setS=(im,s)=>im.style.setProperty
 const p2=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, p1io=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, p1o=t=>1-(1-t)*(1-t);
 const cl=(x)=>Math.max(0,Math.min(1,x));
 const name=i=>{const f=i<0?figs[0]:rest[i];media.href=f.dataset.href;media.setAttribute('aria-label',f.dataset.name);};
-if(reduce){hh.classList.add('go');rest.forEach(f=>setC(f,0));setS(base,1);return;}
+if(reduce){hh.classList.add('go','done');rest.forEach(f=>setC(f,0));setS(base,1);return;}
 rest.forEach(f=>{setC(f,0);setS(f.querySelector('img'),1.1)});setS(base,1.1);
 const STG=.2,DUR=.8,HOLD=3,LOAD=DUR+STG*(N-1),LOOP=(N-1)*HOLD+HOLD+DUR;
 let t0=null,vis=true,raf=0,last=-2;
@@ -53,7 +53,7 @@ function frame(now){raf=requestAnimationFrame(frame);if(!vis)return;const t=(now
   const u=(t-LOAD)%LOOP,half=(HOLD+DUR)/2,ph=(u%(2*half))/half;setS(base,1+.1*p1io(ph<=1?ph:2-ph));
   let top=-1;rest.forEach((f,i)=>{const s=i*HOLD;const c=p2(cl((u-s)/DUR));setC(f,c);setS(f.querySelector('img'),u<s?1.1:1.1-.1*p1io(cl((u-s)/(HOLD+DUR))));if(c>.5)top=i;});
   if(top!==last){last=top;name(top);}}
-const start=()=>{if(t0!==null)return;hh.classList.add('go');t0=performance.now()+200;raf=requestAnimationFrame(frame);};
+const start=()=>{if(t0!==null)return;hh.classList.add('go');setTimeout(()=>hh.classList.add('done'),2200);t0=performance.now()+200;raf=requestAnimationFrame(frame);};
 // wait for the logo intro to finish
 const H=document.documentElement;if(!document.getElementById('npIntro'))start();else{const mo=new MutationObserver(()=>{if(!document.getElementById('npIntro')||document.getElementById('npIntro').classList.contains('out')){mo.disconnect();start();}});mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});setTimeout(start,7000);}
 })();

@@ -113,3 +113,6 @@ html[data-theme=dark] .np .np-logos img{filter:grayscale(1) invert(1)}
  .np .hh-media{position:relative;left:auto;top:auto;transform:none;width:min(20%,46svh)}
  .np .hh-base{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
 }
+/* letter masks: clip only top/bottom (no side cuts), and drop the mask once letters are in */
+.np .hh-t .m{overflow:visible;padding-block:.16em;margin-block:-.16em;clip-path:inset(0 -.6em 0 -.6em)}
+.np .hh.done .hh-t .m{clip-path:none}
