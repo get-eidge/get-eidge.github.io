@@ -28,3 +28,32 @@ const im=new Image();im.onload=()=>{
 };im.onerror=done;im.src="/assets/brand/morph.webp?v=1";
 setTimeout(()=>{if(ov.isConnected)done()},6000);
 })();
+// home hero: split titles + looping project reveal (corner clip from bottom-left, slow zoom)
+(function(){
+const hh=document.querySelector('.np .hh');if(!hh)return;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+hh.querySelectorAll('[data-split]').forEach(t=>{let k=0;const words=t.textContent.trim().split(/\s+/);
+  t.innerHTML=words.map(w=>'<span class="w">'+[...w].map(ch=>'<span class="m"><span class="l" style="--k:'+(k++)+'">'+ch+'</span></span>').join('')+'</span>').join(' ');});
+// fit: one line on desktop, the long bottom title spans ~94% of the width; both share its size
+const tt=[...hh.querySelectorAll('.hh-t')],bot=hh.querySelector('.hh-t.is-bot');
+const fit=()=>{if(innerWidth<768){tt.forEach(t=>t.style.fontSize='');return;}tt.forEach(t=>t.style.fontSize='100px');const w=bot.scrollWidth,W=hh.querySelector('.hh-in').clientWidth*.94;const fs=Math.max(40,100*W/w);tt.forEach(t=>t.style.fontSize=fs+'px');};
+fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+const media=document.getElementById('hhMedia'),figs=[...media.querySelectorAll('.hh-fig')],base=figs[0].querySelector('img'),rest=figs.slice(1),N=rest.length;
+const setC=(f,c)=>f.style.setProperty('--c',c),setS=(im,s)=>im.style.setProperty('--s',s);
+const p2=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, p1io=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, p1o=t=>1-(1-t)*(1-t);
+const cl=(x)=>Math.max(0,Math.min(1,x));
+const name=i=>{const f=i<0?figs[0]:rest[i];media.href=f.dataset.href;media.setAttribute('aria-label',f.dataset.name);};
+if(reduce){hh.classList.add('go');rest.forEach(f=>setC(f,0));setS(base,1);return;}
+rest.forEach(f=>{setC(f,0);setS(f.querySelector('img'),1.1)});setS(base,1.1);
+const STG=.2,DUR=.8,HOLD=3,LOAD=DUR+STG*(N-1),LOOP=(N-1)*HOLD+HOLD+DUR;
+let t0=null,vis=true,raf=0,last=-2;
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;},{threshold:0}).observe(hh);
+function frame(now){raf=requestAnimationFrame(frame);if(!vis)return;const t=(now-t0)/1000;
+  if(t<LOAD){setS(base,1.1-.1*p1o(cl(t/LOAD)));rest.forEach((f,i)=>{const s=i*STG;setC(f,p2(cl((t-s)/DUR)));setS(f.querySelector('img'),1.1-.1*p1o(cl((t-s)/(DUR+STG*(N-1-i)))));});return;}
+  const u=(t-LOAD)%LOOP,half=(HOLD+DUR)/2,ph=(u%(2*half))/half;setS(base,1+.1*p1io(ph<=1?ph:2-ph));
+  let top=-1;rest.forEach((f,i)=>{const s=i*HOLD;const c=p2(cl((u-s)/DUR));setC(f,c);setS(f.querySelector('img'),u<s?1.1:1.1-.1*p1io(cl((u-s)/(HOLD+DUR))));if(c>.5)top=i;});
+  if(top!==last){last=top;name(top);}}
+const start=()=>{if(t0!==null)return;hh.classList.add('go');t0=performance.now()+200;raf=requestAnimationFrame(frame);};
+// wait for the logo intro to finish
+const H=document.documentElement;if(!document.getElementById('npIntro'))start();else{const mo=new MutationObserver(()=>{if(!document.getElementById('npIntro')||document.getElementById('npIntro').classList.contains('out')){mo.disconnect();start();}});mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});setTimeout(start,7000);}
+})();
