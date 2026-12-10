@@ -157,3 +157,4 @@ html[data-theme=dark] .np .np-logos img{filter:brightness(0) invert(1)}
 .np .np-caps,.np #clients .np-caps,.np #recognition .np-caps{font-weight:800;letter-spacing:-.055em;line-height:.86}
 .np .contact .big{font-weight:800;letter-spacing:-.055em;line-height:.86}
 .np .hh-t,.np .np-caps{text-transform:none}
+.np .hh-t,.np .np-caps,.np #clients .np-caps,.np #recognition .np-caps,.np .contact .big{font-weight:700;letter-spacing:-.045em}
