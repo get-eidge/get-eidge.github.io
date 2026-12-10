@@ -715,3 +715,4 @@ html[data-depth] .h-big{transform-origin:12% 30%;will-change:transform,opacity}}
 @media (max-width:760px){.ed-stack .ed-tab{height:30px}}
 .ed-stack{padding-bottom:calc(10vh + (var(--n) - 1)*var(--tab))}
 .ed-stack{padding-bottom:0}.ed-stack::after{content:'';display:block;height:calc(18vh + (var(--n) - 1)*var(--tab))}
+.ed-stack .ed{box-shadow:none;border-top:0}.ed-stack .ed:nth-child(3n+2){background:#F3BDB5}
