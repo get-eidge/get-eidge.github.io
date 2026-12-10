@@ -324,6 +324,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   const start=async()=>{size();const first=loadScene(0);if(reduce)await first;
     if(reduce){await scene(0,true);draw(performance.now());HT.classList.remove('hx-intro');return;}
     raf=requestAnimationFrame(loop);
+    if(!HT.classList.contains('hx-intro')){scene(0);return;}
     const mi=await morphImg;const li=mi?null:await logoImg;let L=mi?whiteLogo(mi):(li?whiteLogo(li):null),Lc=INK;const t0=performance.now();
     if(L&&mi)logo=now=>{const e=now-t0;if(Lc!==INK){L=whiteLogo(mi);Lc=INK;}if(e>3900){edgeLine(e-3900);return;}const a=Math.min(1,e/300)*(1-Math.max(0,Math.min(1,(e-3600)/300)));
       const f=Math.max(0,Math.min(52,Math.round((e-500)/40))),fw=684,fh=178,sx=(f%8)*fw,sy=Math.floor(f/8)*fh;
