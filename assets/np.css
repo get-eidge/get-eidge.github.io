@@ -158,3 +158,19 @@ html[data-theme=dark] .np .np-logos img{filter:brightness(0) invert(1)}
 .np .contact .big{font-weight:800;letter-spacing:-.055em;line-height:.86}
 .np .hh-t,.np .np-caps{text-transform:none}
 .np .hh-t,.np .np-caps,.np #clients .np-caps,.np #recognition .np-caps,.np .contact .big{font-weight:700;letter-spacing:-.045em}
+/* Featured on Behance — laurel award badges */
+.np .aw-wrap{display:block;width:max-content;max-width:100%;margin-top:clamp(28px,3vw,48px)}
+.np .aw-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,72px)}
+.np .aw{display:flex;align-items:center;gap:clamp(2px,.4vw,8px);color:var(--ink)}
+.np .aw.is-2{color:color-mix(in srgb,var(--ink) 55%,transparent)}
+.np .aw-l{width:clamp(34px,3.2vw,52px);height:auto;flex:none}
+.np .aw-r{transform:scaleX(-1)}
+.np .aw-c{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.05;min-width:clamp(120px,11vw,170px)}
+.np .aw-c b{font-weight:700;font-size:clamp(20px,1.9vw,30px);letter-spacing:-.03em}
+.np .aw-c span{font-size:clamp(13px,1vw,15px);margin-top:6px;opacity:.75}
+.np .aw-c em{font-style:normal;font-weight:800;font-size:clamp(14px,1.1vw,17px);letter-spacing:-.02em;margin-top:12px}
+.np .aw-wrap:hover .aw{opacity:.85}
+.np .aw{gap:0}
+.np .aw-l{width:clamp(50px,4.8vw,76px)}
+.np .aw-c{min-width:0;padding-inline:clamp(4px,.6vw,10px)}
+.np .aw.is-2{color:color-mix(in srgb,var(--ink) 50%,var(--paper))}
