@@ -365,3 +365,9 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
 (function(){const st=document.querySelector('.ed-stack');if(!st)return;
   const fit=()=>{let h=0;st.querySelectorAll('.ed').forEach(a=>{const t=a.querySelector('.ed-t');if(t)h=Math.max(h,t.offsetTop+t.offsetHeight+14);});if(h)st.style.setProperty('--tab',h+'px');};
   fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();
+// Work → toggle the secondary navigator (desktop); categories live there
+(function(){const nav=document.querySelector('.nav'),wa=document.querySelector('.nav .nw-a'),sn=document.getElementById('subNav');if(!nav||!wa||!sn)return;
+  const desk=()=>matchMedia('(min-width:861px)').matches;
+  wa.addEventListener('click',e=>{if(!desk())return;e.preventDefault();e.stopImmediatePropagation();nav.classList.toggle('sub-open');});
+  document.addEventListener('click',e=>{if(!nav.contains(e.target))nav.classList.remove('sub-open');});
+  addEventListener('keydown',e=>{if(e.key==='Escape')nav.classList.remove('sub-open');});})();

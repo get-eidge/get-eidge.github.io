@@ -742,3 +742,9 @@ html[data-depth] .h-big{transform-origin:12% 30%;will-change:transform,opacity}}
  .nav .nw-dd a{font-size:clamp(20px,6vw,30px);font-weight:700;letter-spacing:-.03em;padding:2px 0}
  .nav .nw::after{display:none}
 }
+/* Work opens a second navigator row (no dropdown box) */
+@media (min-width:861px){
+ .nav .nw-dd,.nav .nw::after{display:none}
+ .nav .subnav{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .3s cubic-bezier(.16,1,.3,1),visibility .25s}
+ .nav .subnav.is-on,.nav.sub-open .subnav{opacity:1;visibility:visible;transform:none}
+}
