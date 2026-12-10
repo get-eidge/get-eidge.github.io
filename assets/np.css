@@ -56,3 +56,15 @@ html[data-theme=dark] .np .np-logos img{filter:grayscale(1) invert(1)}
 .np-intro.out{opacity:0;visibility:hidden}
 .np-intro canvas{display:block;width:100%;height:100%}
 @keyframes npOut{to{opacity:0;visibility:hidden}}.np-intro{animation:npOut .4s 7s forwards}
+/* full-width, like the About / Sometimes hero */
+.np .wrap{max-width:none;padding-inline:var(--m,max(5vw,20px))}
+.np h1{font-size:clamp(44px,7.6vw,168px);line-height:.98;letter-spacing:-.045em;max-width:17ch}
+.np .np-hero p{font-size:clamp(18px,1.5vw,26px);max-width:40ch}
+.np .h2{font-size:clamp(30px,3.8vw,72px);line-height:1.05;letter-spacing:-.035em;max-width:22ch}
+.np .hero-img{aspect-ratio:21/9}
+.np .grid{gap:clamp(48px,5vw,96px) clamp(16px,1.6vw,28px)}
+.np .np-card .cap{font-size:clamp(15px,1.1vw,19px)}
+.np .np-logos img{max-height:clamp(40px,3.4vw,64px)}
+.np .contact .big{font-size:clamp(40px,8vw,170px)}
+.np .about p{font-size:clamp(18px,1.5vw,26px)}
+.np .cols p,.np .cols b{font-size:clamp(16px,1.1vw,19px)}
