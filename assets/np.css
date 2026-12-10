@@ -186,3 +186,14 @@ html[data-theme=dark] .np .np-logos img{filter:brightness(0) invert(1)}
 .np #contact>*{margin-inline-start:var(--ind)}
 .np .aw-list{justify-content:center}
 .np .contact .big{font-size:clamp(30px,3.8vw,72px);margin-top:16px}
+/* About sections — same composition & rhythm as Home */
+.np #about,.np #process{padding-top:var(--sec)!important;padding-bottom:0}
+.np #about .about{display:block}
+.np #about .np-caps,.np #process .np-caps{margin-inline-start:var(--ind);line-height:.86}
+.np #about .np-body{max-width:960px;margin:var(--head) auto 0}
+.np #about .np-body p{margin:0;font-size:clamp(20px,1.7vw,28px);line-height:1.45;letter-spacing:-.01em;max-width:36ch}
+.np #about .np-body p.small{margin-top:clamp(20px,1.8vw,32px);font-size:clamp(14px,1vw,16px);line-height:1.7;max-width:52ch}
+.np #about .np-body .link{margin-top:clamp(28px,2.4vw,44px)}
+.np #process .cols{max-width:960px;margin:var(--head) auto 0;gap:clamp(24px,3vw,48px)}
+.np #process .cols b{margin-bottom:10px}
+.np #process .cols p{line-height:1.6}
