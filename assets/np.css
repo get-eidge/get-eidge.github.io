@@ -134,3 +134,4 @@ html[data-theme=dark] .np .np-logos img{filter:grayscale(1) invert(1)}
 .np .np-logos li:hover img{opacity:1}
 @media (hover:none){.np .np-logos:hover li img{opacity:1}}
 .np #clients .np-caps{margin-inline-start:clamp(24px,4.5vw,90px)}
+.np #clients .np-caps{line-height:.95}
