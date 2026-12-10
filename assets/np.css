@@ -197,3 +197,7 @@ html[data-theme=dark] .np .np-logos img{filter:brightness(0) invert(1)}
 .np #process .cols{max-width:960px;margin:var(--head) auto 0;gap:clamp(24px,3vw,48px)}
 .np #process .cols b{margin-bottom:10px}
 .np #process .cols p{line-height:1.6}
+/* About content blocks: same width & centering as the Home logo grid */
+.np{--blk:calc(4 * clamp(150px,16.6vw,240px))}
+.np #about .np-body,.np #process .cols{max-width:min(100%,var(--blk));margin-inline:auto}
+@media (max-width:700px){.np #about .np-body,.np #process .cols{max-width:100%}}
