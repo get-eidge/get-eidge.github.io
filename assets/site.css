@@ -770,6 +770,4 @@ main.page-contact>section{padding-left:calc(var(--m) + var(--ind))!important;pad
 main{--ind:clamp(24px,4.5vw,90px)}
 main .pg-next{padding-left:calc(var(--m) + var(--ind))!important;padding-right:calc(var(--m) + var(--ind))!important}
 @media (max-width:760px){main .pg-next{padding-left:var(--m)!important;padding-right:var(--m)!important}}
-/* About: Next ends on the same edge as the centered content block */
-main.page-about .pg-next{box-sizing:content-box;max-width:calc(4 * clamp(150px,16.6vw,240px));margin-inline:auto;padding-left:0!important;padding-right:0!important}
-@media (max-width:760px){main.page-about .pg-next{max-width:none;padding-left:var(--m)!important;padding-right:var(--m)!important}}
+
