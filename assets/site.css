@@ -709,3 +709,5 @@ html[data-depth] .h-big{transform-origin:12% 30%;will-change:transform,opacity}}
 .ed-stack .ed:nth-child(3n+2){background:#F2DE6A}
 .ed-stack .ed:nth-child(3n+3){background:#AFC6F4}
 .ed-stack .ed .pg{box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.ed-stack .ed-t p{display:none}
+.ed-stack .ed:nth-child(3n+2){background:#E8DCC6}
