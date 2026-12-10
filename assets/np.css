@@ -107,3 +107,9 @@ html[data-theme=dark] .np .np-logos img{filter:grayscale(1) invert(1)}
 }
 @media (prefers-reduced-motion:reduce){.np .hh-t .l{transform:none;transition:none}.np .hh-base{opacity:1}}
 @media (min-width:768px){.np .hh-media{width:20%}}
+/* titles never overlap the image: image sits in flow between them */
+@media (min-width:768px){
+ .np .hh-in{gap:clamp(18px,2.2vw,40px)}
+ .np .hh-media{position:relative;left:auto;top:auto;transform:none;width:min(20%,46svh)}
+ .np .hh-base{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
+}
