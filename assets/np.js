@@ -2,16 +2,10 @@
 const $=id=>document.getElementById(id),root=document.documentElement;
 const clients=[["burger-king","Burger King"],["qatar-foundation","Qatar Foundation"],["qatar-museums","Qatar Museums"],["doha-bank","Doha Bank"],["alrajhi-group","Al Rajhi Group"],["mobily","Mobily"],["talaat-moustafa-group","Talaat Moustafa Group"],["cinnabon","Cinnabon"],["dar-alseha-hospital","Dar Alseha Hospital"],["kimmco-isover","Kimmco Isover"],["almadinah-chamber","Almadinah Almunawarah Chamber"],["hrsd","Ministry of Human Resources"]];
 const work=[["qinwan","p033_0","Qinwan"],["rajhia-dates","p027_0","Rajhia Dates"],["troya","p013_0","Troya"],["rajh-endowment","p037_0","Rajh Endowment"]];
-if($("grid"))$("grid").innerHTML=work.map(([s,t,n],i)=>`<a class="np-card" href="/work/${s}" data-r style="--i:${i%2}"><div class="img"><img src="/assets/thumb/${t}.webp" alt="${n} — brand identity by Sherif Eid" loading="lazy"></div><div class="cap"><span>${n}</span><span data-en="Branding" data-ar="هوية بصرية">Branding</span></div></a>`).join("");
+if($("grid"))$("grid").innerHTML=work.map(([s,t,n],i)=>`<a class="np-card" href="/work/${s}" data-r style="--i:${i%2}"><div class="img"><img src="/assets/thumb/${t}.webp" alt="${n} — brand identity by Sherif Eid" loading="lazy"></div><div class="cap"><span>${n}</span><span>Branding</span></div></a>`).join("");
 if($("logos"))$("logos").innerHTML=clients.map(([f,n],i)=>`<li data-r style="--i:${i%6}"><img src="/assets/clients/${f}.webp" alt="${n}" loading="lazy"></li>`).join("");
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-function setLang(l){root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
-  document.querySelectorAll(".np [data-en]").forEach(el=>{el.innerHTML=el.dataset[l]});
-  const b=$("lang");if(b){b.textContent=l==="ar"?"English":"عربي";b.setAttribute("aria-label",l==="ar"?"Switch to English":"التبديل إلى العربية");}
-  store.set("lang",l);}
-const q=new URLSearchParams(location.search).get("lang");
-if((q||store.get("lang"))==="ar")setLang("ar");
-if($("lang"))$("lang").addEventListener("click",()=>setLang(root.lang==="ar"?"en":"ar"));
+try{localStorage.removeItem("lang")}catch(e){}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".np [data-r]").forEach(el=>io.observe(el));
 // home intro: same logo morph as before (sprite 8 cols, 53 frames, 684x178)
