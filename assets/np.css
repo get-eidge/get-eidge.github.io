@@ -152,3 +152,7 @@ html[data-theme=dark] .np .np-logos img{filter:brightness(0) invert(1)}
 @media (max-width:700px){.np .np-logos{grid-template-columns:repeat(3,minmax(0,1fr));margin-inline-start:0}.np .np-logos li{width:100%}}
 @media (min-width:701px){.np .np-logos{grid-template-columns:repeat(4,var(--cw))}}
 @media (min-width:701px){.np .np-logos{justify-content:center;margin-inline:0}}
+/* big type = About "Sometimes" style: Inter 800, very tight tracking, tight leading */
+.np .hh-t{font-weight:800;letter-spacing:-.055em;line-height:.86}
+.np .np-caps,.np #clients .np-caps,.np #recognition .np-caps{font-weight:800;letter-spacing:-.055em;line-height:.86}
+.np .contact .big{font-weight:800;letter-spacing:-.055em;line-height:.86}
