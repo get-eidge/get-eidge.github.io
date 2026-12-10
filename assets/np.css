@@ -177,3 +177,11 @@ html[data-theme=dark] .np .np-logos img{filter:brightness(0) invert(1)}
 .np .aw-rib{display:grid;place-items:start center;width:clamp(30px,2.4vw,38px);height:clamp(40px,3.1vw,50px);padding-top:clamp(7px,.6vw,10px);margin-top:12px;background:var(--bg);color:var(--fg);font:600 clamp(13px,1vw,16px)/1 Inter,sans-serif;font-style:normal;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
 .np .aw.is-2{color:var(--ink)}
 .np #recognition .aw-wrap{margin-inline:auto}
+/* one spacing rhythm for the home sections */
+.np{--sec:clamp(112px,11vw,200px);--head:clamp(48px,4.6vw,84px);--ind:clamp(24px,4.5vw,90px)}
+.np #clients{padding-top:clamp(40px,5vw,96px);padding-bottom:0}
+.np #recognition{padding-top:var(--sec)!important;padding-bottom:0}
+.np #contact{padding-top:var(--sec)!important;padding-bottom:var(--sec)}
+.np #clients .np-logos,.np #recognition .aw-wrap{margin-top:var(--head)}
+.np #contact>*{margin-inline-start:var(--ind)}
+.np .aw-list{justify-content:center}
