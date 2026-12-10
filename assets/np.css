@@ -116,3 +116,11 @@ html[data-theme=dark] .np .np-logos img{filter:grayscale(1) invert(1)}
 /* letter masks: clip only top/bottom (no side cuts), and drop the mask once letters are in */
 .np .hh-t .m{overflow:visible;padding-block:.16em;margin-block:-.16em;clip-path:inset(0 -.6em 0 -.6em)}
 .np .hh.done .hh-t .m{clip-path:none}
+/* side lines sit right next to the image */
+@media (min-width:768px){
+ .np .hh-in{--mw:min(20cqw,46svh)}
+ .np .hh-media{width:var(--mw)}
+ .np .hh-base{grid-template-columns:1fr var(--mw) 1fr;column-gap:clamp(20px,2.4vw,44px)}
+ .np .hh-base .is-l{justify-self:end;text-align:right}
+ .np .hh-base .is-r{justify-self:start;text-align:left}
+}
