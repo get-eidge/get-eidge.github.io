@@ -151,3 +151,4 @@ html[data-theme=dark] .np .np-logos img{filter:brightness(0) invert(1)}
 .np .np-logos li{width:var(--cw)}
 @media (max-width:700px){.np .np-logos{grid-template-columns:repeat(3,minmax(0,1fr));margin-inline-start:0}.np .np-logos li{width:100%}}
 @media (min-width:701px){.np .np-logos{grid-template-columns:repeat(4,var(--cw))}}
+@media (min-width:701px){.np .np-logos{justify-content:center;margin-inline:0}}
