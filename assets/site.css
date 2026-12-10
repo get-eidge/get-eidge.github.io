@@ -704,3 +704,8 @@ html[data-depth] .h-big{transform-origin:12% 30%;will-change:transform,opacity}}
  .ed-stack .ed-pages .pg{scroll-snap-align:start}
 }
 @media (prefers-reduced-motion:reduce){.ed-stack .ed{position:relative;top:auto}}
+.ed-stack .ed{color:#0e0e0e;--ink:#0e0e0e}
+.ed-stack .ed:nth-child(3n+1){background:#A8E0B4}
+.ed-stack .ed:nth-child(3n+2){background:#F2DE6A}
+.ed-stack .ed:nth-child(3n+3){background:#AFC6F4}
+.ed-stack .ed .pg{box-shadow:0 1px 0 rgba(0,0,0,.06)}
