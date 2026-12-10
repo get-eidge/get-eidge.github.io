@@ -150,3 +150,4 @@ html[data-theme=dark] .np .np-logos img{filter:brightness(0) invert(1)}
 .np .np-logos{--cw:clamp(150px,16.6vw,240px);grid-template-columns:repeat(3,var(--cw));column-gap:0;row-gap:clamp(8px,1.5vw,24px);justify-content:start;margin-inline-start:clamp(24px,4.5vw,90px)}
 .np .np-logos li{width:var(--cw)}
 @media (max-width:700px){.np .np-logos{grid-template-columns:repeat(3,minmax(0,1fr));margin-inline-start:0}.np .np-logos li{width:100%}}
+@media (min-width:701px){.np .np-logos{grid-template-columns:repeat(4,var(--cw))}}
