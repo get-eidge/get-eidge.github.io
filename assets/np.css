@@ -185,3 +185,4 @@ html[data-theme=dark] .np .np-logos img{filter:brightness(0) invert(1)}
 .np #clients .np-logos,.np #recognition .aw-wrap{margin-top:var(--head)}
 .np #contact>*{margin-inline-start:var(--ind)}
 .np .aw-list{justify-content:center}
+.np .contact .big{font-size:clamp(30px,3.8vw,72px);margin-top:16px}
