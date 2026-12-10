@@ -711,3 +711,7 @@ html[data-depth] .h-big{transform-origin:12% 30%;will-change:transform,opacity}}
 .ed-stack .ed-t{row-gap:6px;margin:0 0 clamp(16px,1.8vw,26px)}
 .ed-stack .ed-t h3{line-height:1}
 .ed-stack .ed-sub{line-height:1.2}
+.ed-stack .ed-tab{height:34px;align-items:end}
+@media (max-width:760px){.ed-stack .ed-tab{height:30px}}
+.ed-stack{padding-bottom:calc(10vh + (var(--n) - 1)*var(--tab))}
+.ed-stack{padding-bottom:0}.ed-stack::after{content:'';display:block;height:calc(18vh + (var(--n) - 1)*var(--tab))}
