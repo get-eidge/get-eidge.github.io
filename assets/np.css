@@ -138,3 +138,4 @@ html[data-theme=dark] .np .np-logos img{filter:grayscale(1) invert(1)}
 .np #recognition .np-caps{line-height:.95}
 .np #recognition>*{margin-inline-start:clamp(24px,4.5vw,90px)}
 .np #recognition .ribwrap{display:block;width:max-content}
+.np .np-logos{grid-template-columns:repeat(3,minmax(0,1fr))}
