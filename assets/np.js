@@ -10,21 +10,35 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll(".np [data-r]").forEach(el=>io.observe(el));
 // home intro: same logo morph as before (sprite 8 cols, 53 frames, 684x178)
 const ov=$("npIntro");if(!ov)return;
-const done=()=>{ov.classList.add("out");root.classList.remove("hx-intro");setTimeout(()=>ov.remove(),700);};
+root.classList.add("np-fly");
+const done=()=>{root.classList.remove("np-fly");ov.classList.add("out");root.classList.remove("hx-intro");setTimeout(()=>ov.remove(),700);};
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){done();return;}
 ov.addEventListener("click",done);
 const cv=ov.querySelector("canvas"),ctx=cv.getContext("2d"),D=Math.min(devicePixelRatio||1,2);
 const mob=innerWidth<760;let W,H;const size=()=>{W=cv.width=Math.round(innerWidth*D);H=cv.height=Math.round(innerHeight*D);};size();addEventListener("resize",size);
+const paper=getComputedStyle(ov).backgroundColor;ov.style.background="transparent";
 const im=new Image();im.onload=()=>{
   const ink=()=>root.getAttribute("data-theme")==="dark"?"#f7f7f6":"#0e0e0e";
   const tint=c=>{const k=document.createElement("canvas");k.width=im.width;k.height=im.height;const g=k.getContext("2d");g.drawImage(im,0,0);g.globalCompositeOperation="source-in";g.fillStyle=c;g.fillRect(0,0,k.width,k.height);return k;};
-  let col=ink(),L=tint(col);const t0=performance.now();
+  // glyph box of the last frame inside its 684x178 cell, and of eidge.png (421x164) in the header
+  const fw=684,fh=178,GX=46,GY=10,GW=390,SW=fw-4,SH=fh-2;
+  const io3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const FS=200,FD=18,HOLD=180,FLY=750,T1=FS+52*FD+HOLD,T2=T1+FLY;
+  let col=ink(),L=tint(col),G0=null,G1=null;const t0=performance.now();
   (function fr(now){if(!ov.isConnected)return;const e=now-t0;if(ink()!==col){col=ink();L=tint(col);}
     ctx.clearRect(0,0,W,H);
-    const a=Math.min(1,e/300)*(1-Math.max(0,Math.min(1,(e-3600)/300)));
-    const f=Math.max(0,Math.min(52,Math.round((e-500)/40))),fw=684,fh=178,sx=(f%8)*fw,sy=Math.floor(f/8)*fh;
-    const w=Math.min(W*(mob?.5:.22),fw*.62*D),h=w*fh/fw;ctx.globalAlpha=a;ctx.drawImage(L,sx+2,sy+1,fw-4,fh-2,(W-w)/2+w*.095*f/52,(H-h)/2-h*.06,w,h);ctx.globalAlpha=1;
-    if(e>3700){done();return;}requestAnimationFrame(fr);})(t0);
+    const p=e<T1?0:Math.min(1,(e-T1)/FLY),q=io3(p);
+    ctx.globalAlpha=1-Math.min(1,p*1.6);ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
+    const f=Math.max(0,Math.min(52,Math.round((e-FS)/FD))),sx=(f%8)*fw,sy=Math.floor(f/8)*fh;
+    let w=Math.min(W*(mob?.5:.22),fw*.62*D),h=w*SH/SW,x=(W-w)/2+w*.095*f/52,y=(H-h)/2-h*.06;
+    if(p>0){
+      if(!G0){const s=w/SW;G0={x:x+(GX-2)*s,y:y+(GY-1)*s,w:GW*s};
+        ov.classList.add("flying");const lg=[...document.querySelectorAll(".nav .logo>*")].find(n=>n.getBoundingClientRect().width>0),r=lg&&lg.getBoundingClientRect();
+        G1=!(r&&r.width)?{x:G0.x,y:G0.y,w:G0.w}:lg.tagName==="IMG"?{x:(r.left+r.width/421)*D,y:r.top*D,w:r.width*400/421*D}:{x:(r.left+r.width*GX/fw)*D,y:(r.top+r.height*GY/fh)*D,w:r.width*GW/fw*D};}
+      const gx=G0.x+(G1.x-G0.x)*q,gy=G0.y+(G1.y-G0.y)*q,gw=G0.w+(G1.w-G0.w)*q,s=gw/GW;
+      w=SW*s;h=SH*s;x=gx-(GX-2)*s;y=gy-(GY-1)*s;}
+    ctx.globalAlpha=Math.min(1,e/FS);ctx.drawImage(L,sx+2,sy+1,SW,SH,x,y,w,h);ctx.globalAlpha=1;
+    if(e>=T2){root.classList.remove("np-fly");ov.remove();done();return;}requestAnimationFrame(fr);})(t0);
 };im.onerror=done;im.src="/assets/brand/morph.webp?v=2";
 setTimeout(()=>{if(ov.isConnected)done()},6000);
 })();
@@ -55,5 +69,5 @@ function frame(now){raf=requestAnimationFrame(frame);if(!vis)return;const t=(now
   if(top!==last){last=top;name(top);}}
 const start=()=>{if(t0!==null)return;hh.classList.add('go');setTimeout(()=>hh.classList.add('done'),2200);t0=performance.now()+200;raf=requestAnimationFrame(frame);};
 // wait for the logo intro to finish
-const H=document.documentElement;if(!document.getElementById('npIntro'))start();else{const mo=new MutationObserver(()=>{if(!document.getElementById('npIntro')||document.getElementById('npIntro').classList.contains('out')){mo.disconnect();start();}});mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});setTimeout(start,7000);}
+const H=document.documentElement;if(!document.getElementById('npIntro'))start();else{const mo=new MutationObserver(()=>{if(!document.getElementById('npIntro')||document.getElementById('npIntro').classList.contains('out')||document.getElementById('npIntro').classList.contains('flying')){mo.disconnect();start();}});mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});setTimeout(start,7000);}
 })();

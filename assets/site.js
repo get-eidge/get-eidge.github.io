@@ -358,7 +358,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   const play=(from,to,done)=>{cancelAnimationFrame(raf);const t0=performance.now(),dir=to>from?1:-1,n=Math.abs(to-from);
     const st=now=>{const k=Math.min(n,Math.floor((now-t0)/40));cur=from+dir*k;set(cur);if(k<n)raf=requestAnimationFrame(st);else if(done)done();};raf=requestAnimationFrame(st);};
   function init(){set(N);if(reduce)return;let first=false;try{first=!sessionStorage.getItem('eidge-nav-morph');sessionStorage.setItem('eidge-nav-morph','1');}catch(e){}
-    if(first){set(0);setTimeout(()=>play(0,N),document.documentElement.classList.contains('hx-intro')?5900:600);}
+    if(first&&document.getElementById('npIntro'))first=false;if(first){set(0);setTimeout(()=>play(0,N),document.documentElement.classList.contains('hx-intro')?5900:600);}
     a.addEventListener('mouseenter',()=>play(cur,0));a.addEventListener('mouseleave',()=>play(cur,N));}
 })();
 // editorial stack: each pinned card leaves its full header (number, title, client) visible

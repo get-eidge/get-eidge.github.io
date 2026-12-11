@@ -221,3 +221,5 @@ html[data-theme=dark] .np .np-logos img{filter:brightness(0) invert(1)}
  .np #clients .np-logos li:nth-child(3n+1){justify-content:flex-start}
  .np #clients .np-logos li:nth-child(3n){justify-content:flex-end}
 }
+
+html.np-fly .nav .logo>*{opacity:0}
