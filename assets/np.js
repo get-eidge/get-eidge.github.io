@@ -72,14 +72,8 @@ const start=()=>{if(t0!==null)return;hh.classList.add('go');setTimeout(()=>hh.cl
 const H=document.documentElement;if(!document.getElementById('npIntro'))start();else{const mo=new MutationObserver(()=>{if(!document.getElementById('npIntro')||document.getElementById('npIntro').classList.contains('out')||document.getElementById('npIntro').classList.contains('flying')){mo.disconnect();start();}});mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});setTimeout(start,7000);}
 })();
 
-// shutter: full-width band, project images open from the centre one after another as you scroll
-(function(){const w=document.querySelector('.np .sh-wrap');if(!w)return;const it=[...w.querySelectorAll('.sh-i')],n=it.length;
-  const set=(f,v)=>{f.style.clipPath='inset('+(50*(1-v))+'% 0)';};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){it.forEach(f=>set(f,1));return;}
-  const e3=x=>1-Math.pow(1-x,3);let cur=0,tgt=0,raf=0;
-  const read=()=>{const r=w.getBoundingClientRect(),H=innerHeight;const a=H*.6,b=-r.height*.35;tgt=Math.max(0,Math.min(1,(a-r.top)/(a-b)));};
-  const draw=()=>{cur+=(tgt-cur)*.12;if(Math.abs(tgt-cur)<.0005)cur=tgt;
-    it.forEach((f,i)=>{const s=i/n*.62,d=.38+.0;set(f,e3(Math.max(0,Math.min(1,(cur-s)/d))));});
-    raf=cur!==tgt?requestAnimationFrame(draw):0;};
-  const go=()=>{read();if(!raf)raf=requestAnimationFrame(draw);};
-  addEventListener('scroll',go,{passive:true});addEventListener('resize',go);go();})();
+// gap from "Graphic Designer" to the intro paragraph = gap between the other sections
+(function(){const sv=document.querySelector('.np #services'),p=sv&&sv.querySelector('.intro-p'),h=document.querySelector('.np .hh-t.is-bot'),s=document.querySelector('.np #recognition .spot-h');if(!p||!h||!s)return;
+  const ty=e=>{const t=getComputedStyle(e).transform;return t&&t!=='none'?new DOMMatrix(t).m42:0},R=e=>{const r=e.getBoundingClientRect(),d=ty(e);return {top:r.top-d,bottom:r.bottom-d}};
+  const fit=()=>{sv.style.marginTop='0px';const G=R(s).top-R(p).bottom,cur=R(p).top-R(h).bottom;sv.style.setProperty('margin-top',(G-cur)+'px','important');};
+  fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,400);})();
