@@ -771,11 +771,6 @@ main{--ind:clamp(24px,4.5vw,90px)}
 main .pg-next{padding-left:calc(var(--m) + var(--ind))!important;padding-right:calc(var(--m) + var(--ind))!important}
 @media (max-width:760px){main .pg-next{padding-left:var(--m)!important;padding-right:var(--m)!important}}
 
-/* stretch footer (callmelord-style): "LET'S CONNECT" grows to fill the panel as it scrolls in */
-
-.pf{--pfR:70svh;position:relative;height:var(--pfR);background:#0a0a0a;color:#fff;overflow:clip;display:flex;flex-direction:column;justify-content:flex-end}
-.pf-el{position:sticky;bottom:0;display:block;padding:var(--m);text-align:center;color:inherit;text-decoration:none}
-.pf-t{display:block;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:.78;font-size:13.5vw;transform-origin:50% 100%;will-change:transform}
 html[data-theme="dark"] .pf{background:#f7f7f6;color:#0e0e0e}
 
 /* footer bar: links | Got Something in Mind | copyright — lifts over the black panel like a curtain */
@@ -784,5 +779,14 @@ html[data-theme="dark"] .pf{background:#f7f7f6;color:#0e0e0e}
 .foot .fl-l{display:flex;flex-wrap:wrap;gap:24px}
 .foot .foot-links span{margin-left:0;justify-self:end}
 .foot .pf-s{margin:0;text-align:center;font-size:clamp(16px,1.6vw,26px);font-weight:400;line-height:1.2;color:var(--ink)}
-.pf{margin-top:-14px}
+
 @media (max-width:760px){.foot .foot-links{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}.foot .pf-s{order:-1}.foot .fl-l{justify-content:center}.foot .foot-links span{justify-self:center;flex-basis:auto}}
+
+/* post-footer exactly like callmelord: panel sits behind the page/footer (margin-top:-50svh) and is revealed
+   over 90svh of extra scroll; the title is sticky to the bottom and stretches vertically from 10% to full */
+main{position:relative;z-index:1;background:var(--paper)}
+.pf{--reveal:90svh;position:relative;z-index:0;margin-top:-50svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;overflow:clip;background:#0a0a0a;color:#fff}
+.pf-sp{flex:0 0 auto;height:calc(var(--reveal) + 50vh - var(--pfh,0px))}
+.pf-el{position:sticky;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:clamp(16px,calc(.857rem + .714vw),24px);background:#0a0a0a;color:inherit;text-decoration:none}
+.pf-t{margin:0;transform-origin:50% 100%;text-align:center;text-transform:uppercase;font-weight:800;letter-spacing:-.01em;font-size:9.7vw;line-height:.75}
+html[data-theme="dark"] .pf,html[data-theme="dark"] .pf-el{background:#f7f7f6;color:#0e0e0e}
