@@ -271,3 +271,11 @@ html.np-fly .nav .logo>*{opacity:0}
 .np #contact .lc:hover .lc-h{opacity:.6}
 /* more air between sections */
 .np{--sec:clamp(160px,16vw,300px)}
+/* each home section gets its own screen */
+.np #services,.np #recognition,.np #clients,.np #contact{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(80px,10vh,140px)!important;margin-top:0!important}
+.np #contact{align-items:center}
+/* shutter band */
+.np .shutter{padding:0;margin:0}
+.np .sh-wrap{position:relative;width:100%;aspect-ratio:1875/1000;overflow:hidden;background:var(--paper)}
+.np .sh-i{position:absolute;inset:0;margin:0;clip-path:inset(50% 0);will-change:clip-path}
+.np .sh-i img{width:100%;height:100%;object-fit:cover;display:block}
