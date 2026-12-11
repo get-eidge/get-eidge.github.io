@@ -239,8 +239,3 @@ html.np-fly .nav .logo>*{opacity:0}
 @media (max-width:700px){.np #services .np-body p{max-width:none}}
 /* What I do: text starts on the heading's left line */
 .np #services .np-body{max-width:none;margin:var(--head) 0 0 var(--ind)}
-/* badges sit on the logo grid: each one centred over two logo columns */
-@media (min-width:701px){
- .np .aw-wrap{display:block;width:var(--blk);max-width:100%;margin-inline:auto}
- .np .aw-list{display:grid;grid-template-columns:1fr 1fr;gap:0;justify-items:center}
-}
