@@ -72,3 +72,8 @@ const start=()=>{if(t0!==null)return;hh.classList.add('go');setTimeout(()=>hh.cl
 const H=document.documentElement;if(!document.getElementById('npIntro'))start();else{const mo=new MutationObserver(()=>{if(!document.getElementById('npIntro')||document.getElementById('npIntro').classList.contains('out')||document.getElementById('npIntro').classList.contains('flying')){mo.disconnect();start();}});mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});setTimeout(start,7000);}
 })();
 
+// intro paragraph: same space above (from "Graphic Designer") as below (to the Spotlight title)
+(function(){const sv=document.querySelector('.np #services'),p=sv&&sv.querySelector('.intro-p'),h=document.querySelector('.np .hh-t.is-bot'),hh=document.querySelector('.np .hh'),s=document.querySelector('.np .spot-h');if(!p||!h||!hh||!s)return;
+  const ty=e=>{const t=getComputedStyle(e).transform;return t&&t!=='none'?new DOMMatrix(t).m42:0},R=e=>{const r=e.getBoundingClientRect(),d=ty(e);return {top:r.top-d,bottom:r.bottom-d}};
+  const fit=()=>{sv.style.setProperty('padding-top','0px','important');sv.style.marginTop='0px';const G=R(s).top-R(p).bottom,cur=R(p).top-R(h).bottom;sv.style.marginTop=(G-cur)+'px';};
+  fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,400);})();
