@@ -223,3 +223,13 @@ html[data-theme=dark] .np .np-logos img{filter:brightness(0) invert(1)}
 }
 
 html.np-fly .nav .logo>*{opacity:0}
+/* home: What I do (after hero), then Featured, then Clients */
+.np #services{padding-top:clamp(40px,5vw,96px)!important;padding-bottom:0}
+.np #services .np-caps{margin-inline-start:var(--ind);line-height:.86}
+.np #services .np-body{max-width:min(100%,var(--blk));margin:var(--head) auto 0}
+.np #services .np-body p{margin:0;font-size:clamp(20px,1.7vw,28px);line-height:1.45;letter-spacing:-.01em;max-width:36ch}
+.np #services .cols{max-width:min(100%,var(--blk));margin:clamp(48px,4.6vw,84px) auto 0;gap:clamp(32px,3vw,48px) clamp(24px,3vw,48px)}
+.np #services .cols b{margin-bottom:10px}
+.np #services .cols p{line-height:1.6}
+.np #clients{padding-top:var(--sec)!important}
+@media (max-width:700px){.np #services .np-caps{margin-inline-start:0}.np #services .np-body,.np #services .cols{max-width:100%}}
