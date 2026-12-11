@@ -247,3 +247,15 @@ html.np-fly .nav .logo>*{opacity:0}
 .np #recognition .spot-s{margin:clamp(10px,1vw,16px) 0 0;text-align:center;font-size:clamp(17px,1.85vw,30px);line-height:1.3}
 .np #recognition .aw-wrap{margin-top:clamp(40px,4.4vw,72px)}
 @media (max-width:700px){.np #services .intro-p{text-align:center;text-wrap:balance}.np #services .intro-p br{display:none}.np #recognition>*{margin-inline-start:0}}
+/* Clients: centred title like the Spotlight, 5 logos per row */
+.np #clients .spot-h{margin:0;text-align:center;font-weight:700;letter-spacing:-.035em;line-height:1;font-size:clamp(32px,3.6vw,60px)}
+@media (min-width:701px){
+ .np #clients .np-logos{--cw:min(clamp(150px,16.6vw,240px),calc((100vw - 2*var(--m,24px))/5));grid-template-columns:repeat(5,var(--cw));justify-content:center;margin-inline:0;width:auto}
+ .np #clients .np-logos li{width:var(--cw)}
+}
+@media (max-width:700px){
+ .np #clients .spot-h{margin-inline-start:0}
+ .np #clients .np-logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .np #clients .np-logos li,.np #clients .np-logos li:nth-child(3n+1),.np #clients .np-logos li:nth-child(3n){justify-content:center}
+ .np #clients .np-logos img{max-width:62%!important}
+}
