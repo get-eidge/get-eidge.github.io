@@ -269,3 +269,5 @@ html.np-fly .nav .logo>*{opacity:0}
 .np #contact .lc-s{font-size:clamp(15px,1.25vw,20px);line-height:1.3}
 .np #contact .lc-h{font-weight:700;letter-spacing:-.035em;line-height:1;font-size:clamp(32px,3.6vw,60px);transition:opacity .3s}
 .np #contact .lc:hover .lc-h{opacity:.6}
+/* more air between sections */
+.np{--sec:clamp(160px,16vw,300px)}
