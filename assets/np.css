@@ -233,3 +233,7 @@ html.np-fly .nav .logo>*{opacity:0}
 .np #services .cols p{line-height:1.6}
 .np #clients{padding-top:var(--sec)!important}
 @media (max-width:700px){.np #services .np-caps{margin-inline-start:0}.np #services .np-body,.np #services .cols{max-width:100%}}
+/* What I do: wider measure, even rag, no orphan */
+.np #services .np-body p{max-width:38ch;text-wrap:balance}
+.np #services .np-body p.small{margin-top:clamp(20px,1.8vw,32px);font-size:clamp(14px,1vw,16px);line-height:1.7;max-width:none;color:var(--muted);text-wrap:pretty}
+@media (max-width:700px){.np #services .np-body p{max-width:none}}
