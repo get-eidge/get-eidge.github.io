@@ -237,3 +237,5 @@ html.np-fly .nav .logo>*{opacity:0}
 .np #services .np-body p{max-width:38ch;text-wrap:balance}
 .np #services .np-body p.small{margin-top:clamp(20px,1.8vw,32px);font-size:clamp(14px,1vw,16px);line-height:1.7;max-width:none;color:var(--muted);text-wrap:pretty}
 @media (max-width:700px){.np #services .np-body p{max-width:none}}
+/* What I do: text starts on the heading's left line */
+.np #services .np-body{max-width:none;margin:var(--head) 0 0 var(--ind)}
