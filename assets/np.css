@@ -239,3 +239,11 @@ html.np-fly .nav .logo>*{opacity:0}
 @media (max-width:700px){.np #services .np-body p{max-width:none}}
 /* What I do: text starts on the heading's left line */
 .np #services .np-body{max-width:none;margin:var(--head) 0 0 var(--ind)}
+/* intro paragraph after the hero, centred */
+.np #services .intro-p{margin:0 auto;text-align:center;font-size:clamp(18px,1.85vw,30px);line-height:1.38;letter-spacing:-.01em;max-width:none;color:var(--ink)}
+.np #services{padding-top:clamp(56px,8vw,150px)!important}
+/* Featured: centred title + subtitle */
+.np #recognition .spot-h{margin:0;text-align:center;font-weight:700;letter-spacing:-.035em;line-height:1;font-size:clamp(32px,3.6vw,60px)}
+.np #recognition .spot-s{margin:clamp(10px,1vw,16px) 0 0;text-align:center;font-size:clamp(17px,1.85vw,30px);line-height:1.3}
+.np #recognition .aw-wrap{margin-top:clamp(40px,4.4vw,72px)}
+@media (max-width:700px){.np #services .intro-p{text-align:center;text-wrap:balance}.np #services .intro-p br{display:none}.np #recognition>*{margin-inline-start:0}}
