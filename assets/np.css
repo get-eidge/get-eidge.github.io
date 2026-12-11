@@ -259,3 +259,6 @@ html.np-fly .nav .logo>*{opacity:0}
  .np #clients .np-logos li,.np #clients .np-logos li:nth-child(3n+1),.np #clients .np-logos li:nth-child(3n){justify-content:center}
  .np #clients .np-logos img{max-width:62%!important}
 }
+/* Clients title sits close to the logos */
+.np #clients .np-logos{margin-top:clamp(4px,1vw,16px)}
+@media (max-width:700px){.np #clients .np-logos{margin-top:8px}}
