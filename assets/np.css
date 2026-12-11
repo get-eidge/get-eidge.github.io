@@ -262,3 +262,10 @@ html.np-fly .nav .logo>*{opacity:0}
 /* Clients title sits close to the logos */
 .np #clients .np-logos{margin-top:clamp(4px,1vw,16px)}
 @media (max-width:700px){.np #clients .np-logos{margin-top:8px}}
+/* closing call: centred, like the other titles */
+.np #contact{text-align:center}
+.np #contact>*{margin-inline-start:0}
+.np #contact .lc{display:inline-flex;flex-direction:column;align-items:center;gap:clamp(4px,.6vw,10px);color:var(--ink);text-decoration:none}
+.np #contact .lc-s{font-size:clamp(15px,1.25vw,20px);line-height:1.3}
+.np #contact .lc-h{font-weight:700;letter-spacing:-.035em;line-height:1;font-size:clamp(32px,3.6vw,60px);transition:opacity .3s}
+.np #contact .lc:hover .lc-h{opacity:.6}
