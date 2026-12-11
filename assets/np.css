@@ -276,3 +276,5 @@ html.np-fly .nav .logo>*{opacity:0}
 .np #services,.np #recognition,.np #clients,.np #contact{display:flex;flex-direction:column;justify-content:center;padding-block:max(120px,25svh)!important;margin-top:0!important}
 .np #services{padding-top:max(80px,calc(25svh - 60px))!important}
 .np #contact{align-items:center}
+/* first sentence of the intro set like the section titles */
+.np #services .intro-h{display:block;margin:0 auto clamp(20px,2vw,36px);max-width:18ch;font-weight:700;letter-spacing:-.035em;line-height:1;font-size:clamp(32px,3.6vw,60px);text-wrap:balance}
