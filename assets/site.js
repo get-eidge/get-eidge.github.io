@@ -371,16 +371,3 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   wa.addEventListener('click',e=>{if(!desk())return;e.preventDefault();e.stopImmediatePropagation();nav.classList.toggle('sub-open');});
   document.addEventListener('click',e=>{if(!nav.contains(e.target))nav.classList.remove('sub-open');});
   addEventListener('keydown',e=>{if(e.key==='Escape')nav.classList.remove('sub-open');});})();
-// post-footer (port of callmelord's script): reveal = scroll past the footer; title scaleY 10% -> fill
-(function(){const wrap=document.querySelector('.pf'),footer=document.querySelector('.foot'),el=wrap&&wrap.querySelector('.pf-el'),title=wrap&&wrap.querySelector('.pf-t');if(!wrap||!footer||!el||!title)return;
-  const FROM=.1,ease=p=>p,ctx=document.createElement('canvas').getContext('2d');let inkH=1,shift=0,pad=0,reveal=1,targetScale=1,ticking=false,lastElH=-1;
-  const baselineY=(atStart,boxTop)=>{const m=document.createElement('span');m.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';atStart?title.prepend(m):title.append(m);const y=m.getBoundingClientRect().top-boxTop;m.remove();return y;};
-  const update=()=>{ticking=false;const visible=innerHeight-footer.getBoundingClientRect().bottom;const p=Math.min(Math.max(visible/reveal,0),1);const s=targetScale*(FROM+(1-FROM)*ease(p));title.style.transform='translateY('+shift+'px) scaleY('+s+')';};
-  const measure=()=>{const elH=el.offsetHeight;if(elH!==lastElH){lastElH=elH;wrap.style.setProperty('--pfh',elH+'px');}
-    title.style.transform='none';const box=title.getBoundingClientRect();const fb=baselineY(true,box.top),lb=baselineY(false,box.top);
-    const cs=getComputedStyle(title);ctx.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;const capH=ctx.measureText('H').actualBoundingBoxAscent;
-    inkH=Math.max(1,lb-(fb-capH));shift=box.height-lb;title.style.transformOrigin='50% '+lb+'px';
-    pad=parseFloat(getComputedStyle(el).paddingBottom)||0;reveal=Math.max(1,wrap.getBoundingClientRect().bottom-footer.getBoundingClientRect().bottom);
-    targetScale=Math.max(0,(reveal-2*pad)/inkH);update();};
-  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
-  new ResizeObserver(measure).observe(title);new ResizeObserver(measure).observe(wrap);(document.fonts&&document.fonts.ready||Promise.resolve()).then(measure);})();
