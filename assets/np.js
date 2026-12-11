@@ -71,3 +71,10 @@ const start=()=>{if(t0!==null)return;hh.classList.add('go');setTimeout(()=>hh.cl
 // wait for the logo intro to finish
 const H=document.documentElement;if(!document.getElementById('npIntro'))start();else{const mo=new MutationObserver(()=>{if(!document.getElementById('npIntro')||document.getElementById('npIntro').classList.contains('out')||document.getElementById('npIntro').classList.contains('flying')){mo.disconnect();start();}});mo.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});setTimeout(start,7000);}
 })();
+
+// What I do: paragraph starts on the left edge of the first client logo
+(function(){const body=document.querySelector('.np #services .np-body'),lg=document.getElementById('logos');if(!body||!lg)return;
+  const im=lg.querySelector('img');if(!im)return;im.loading='eager';
+  const fit=()=>{if(innerWidth<=700){body.style.marginLeft='';return;}const r=im.getBoundingClientRect();if(!r.width)return;
+    body.style.marginLeft='0px';const b=body.getBoundingClientRect();body.style.marginLeft=(r.left-b.left)+'px';};
+  if(im.complete)fit();im.addEventListener('load',fit);addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);})();
