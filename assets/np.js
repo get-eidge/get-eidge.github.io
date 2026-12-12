@@ -27,7 +27,7 @@ const im=new Image();im.onload=()=>{
   let col=ink(),L=tint(col),G0=null,G1=null;const t0=performance.now();
   (function fr(now){if(!ov.isConnected)return;const e=now-t0;if(ink()!==col){col=ink();L=tint(col);}
     ctx.clearRect(0,0,W,H);
-    const p=e<T1?0:Math.min(1,(e-T1)/FLY),q=io3(p);
+    if(e>=T1){done();return;}const p=0,q=0;
     ctx.globalAlpha=1-Math.min(1,p*1.6);ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
     const f=Math.max(0,Math.min(52,Math.round((e-FS)/FD))),sx=(f%8)*fw,sy=Math.floor(f/8)*fh;
     let w=Math.min(W*(mob?.5:.22),fw*.62*D),h=w*SH/SW,x=(W-w)/2+w*.095*f/52,y=(H-h)/2-h*.06;
