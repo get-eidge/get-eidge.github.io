@@ -783,3 +783,6 @@ html[data-theme="dark"] .tr-cur,html[data-theme="dark"].tr-in body::after{backgr
 .rl.in .li{transform:none;transition:transform 1.15s cubic-bezier(.16,1,.3,1) calc(var(--i,0)*75ms)}
 .rl-wait{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.rl .li{transform:none!important;transition:none!important}html.tr-in body::after{display:none}}
+/* faster curtain */
+.tr-cur{transition-duration:.3s}
+html.tr-in body::after{animation-duration:.45s;animation-delay:0s}
