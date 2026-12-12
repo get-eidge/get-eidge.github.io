@@ -441,7 +441,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
       const f=document.createElement('div');f.className='cv-hv';f.innerHTML='<img src="'+o.u+'" alt="" style="object-position:'+o.pos+'">';box.appendChild(f);
       void f.offsetWidth;f.classList.add('in');
       [...box.querySelectorAll('.cv-hv')].slice(0,-2).forEach(x=>x.remove());
-      t=setTimeout(()=>step(my),reduce?1400:GAP);};
+      if(imgs.length>1)t=setTimeout(()=>step(my),reduce?1400:GAP);};
     card.addEventListener('pointerenter',()=>{load();sess++;clearTimeout(t);const my=sess;t=setTimeout(()=>step(my),60);});
     card.addEventListener('pointerleave',()=>{sess++;clearTimeout(t);box.querySelectorAll('.cv-hv').forEach(o=>{o.classList.add('out');setTimeout(()=>o.remove(),350);});});});
 })();
