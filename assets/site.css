@@ -837,3 +837,5 @@ html[data-theme="dark"] .hx3 .stk-f{background:#1c1c1c;outline-color:rgba(247,24
 /* wide portrait: full screen on desktop (only blue sides crop); whole image on phones */
 @media (max-width:760px){.ab-photo{height:auto!important;aspect-ratio:2576/1042}.ab-photo img{height:100%!important}}
 .ab-photo img{object-position:50% 30%}
+/* nav links exactly centred on the page */
+@media (min-width:861px){.nav #mainNav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);justify-content:center}}
