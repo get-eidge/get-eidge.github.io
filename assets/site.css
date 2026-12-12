@@ -824,3 +824,10 @@ html[data-theme="dark"] .hx3 .stk-f{background:#1c1c1c;outline-color:rgba(247,24
 @media (max-width:760px){.hx3 .stk-c{width:clamp(88px,26vw,140px)}}
 @media (min-width:761px){.hx3 .hx-stk{top:calc(var(--bt,40%) - 14vh);bottom:10vh}}
 @media (max-width:760px){.hx3 .stk-pv{transform:none}}
+/* +25% again */
+.hx3 .stk-c{width:clamp(188px,21.5vw,390px)}
+@media (max-width:760px){.hx3 .stk-c{width:clamp(110px,32vw,175px)}}
+@media (min-width:761px){.hx3 .hx-stk{top:calc(var(--bt,40%) - 18vh);bottom:8vh}}
+@media (min-width:761px){.hx3 .hx-stk{top:calc(var(--bt,40%) - 22vh);bottom:14vh}}
+@media (min-width:761px){.hx3 .hx-stk{top:calc(var(--bt,40%) - 19vh);bottom:12vh}.hx3 .stk-pv{transform:translateX(7vw)}}
+@media (min-width:761px){.hx3 .hx-stk{top:calc(var(--bt,40%) + 1vh);bottom:2vh}.hx3 .stk-pv{transform:none}.hx3 .stk-c{transform:rotateX(-14deg) rotateY(-36deg)}}
