@@ -231,10 +231,13 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   hero.insertBefore(box,hero.querySelector('.hero-in'));const C=box.querySelector('.stk-c');
   let cards=[],sel=-1,hov=-1,built=false,hold=false;const rounds={};
   const media=u=>/\.mp4$/.test(u)?'<video src="'+u+'" muted loop playsinline autoplay preload="metadata"></video>':'<img src="'+u+'" alt="" loading="lazy" decoding="async">';
-  const lay=()=>{const n=cards.length;if(!n)return;const cw=C.offsetWidth||200,g=Math.max(5,cw*.07),G=sel<0?g:cw*1.15;
-    const zs=cards.map((c,j)=>-(j*g+(sel>=0&&j>=sel?G-g:0)+(sel>=0&&j>sel?G-g:0)));const L=-zs[n-1];
+  const lay=()=>{const n=cards.length;if(!n)return;const cw=C.offsetWidth||200,g=Math.max(4,cw*.042),G=sel<0?g:cw*1.0;
+    const zs=cards.map((c,j)=>-(j*g+(sel>=0&&j>=sel?G-g:0)+(sel>=0&&j>sel?G-g:0)));const z0=zs[0],L=0;for(let j=0;j<n;j++)zs[j]-=z0;
     cards.forEach((c,j)=>{const d=hov<0?0:Math.abs(j-hov),lift=hov<0||d>2?0:[-.16,-.07,-.025][d];
-      c.el.style.transform='translate3d(0,'+(lift*100)+'%,'+(zs[j]+L/2)+'px)';c.el.classList.toggle('sel',j===sel);c.el.classList.toggle('hov',j===hov);});};
+      c.el.style.transform='translate3d(0,'+(lift*100)+'%,'+(zs[j]+L/2)+'px)';c.el.classList.toggle('sel',j===sel);c.el.classList.toggle('hov',j===hov);});align();};
+  let ox=0,oy=0;const pv=box.querySelector('.stk-pv');const align=()=>{const f=cards[0]&&cards[0].el;if(!f)return;const r=f.getBoundingClientRect();if(!r.width)return;
+    const t=document.querySelector('.hx3 .h-big .h-some')||document.querySelector('.hx3 .hx-meta'),tr=t.getBoundingClientRect(),br=box.getBoundingClientRect();
+    ox+=tr.left-r.left;oy+=(br.bottom-Math.min(56,br.height*.08))-r.bottom;pv.style.transform='translate('+ox+'px,'+oy+'px)';};
   const build=all=>{built=true;all.forEach((urls,si)=>urls.forEach((u,k)=>{const el=document.createElement('button');el.type='button';el.className='stk-k';el.setAttribute('aria-label','image');
       el.innerHTML='<span class="stk-f">'+media(u)+'</span>';C.appendChild(el);const o={el,si,k};cards.push(o);
       el.addEventListener('pointerenter',()=>{hov=cards.indexOf(o);hold=true;lay();});
