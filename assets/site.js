@@ -432,13 +432,16 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
 // Branding covers: on hover, the project's own images take over one after another with the hero's corner reveal
 (function(){const cards=[...document.querySelectorAll('.card[data-hv]')];if(!cards.length||matchMedia('(hover: none)').matches)return;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  cards.forEach(card=>{const box=card.querySelector('.card-img');if(!box)return;const list=card.dataset.hv.split(',').filter(Boolean);let i=0,t=0,on=false;
-    const pre=()=>list.forEach(u=>{const im=new Image();im.src=u;});
-    const step=()=>{if(!on)return;const u=list[i%list.length];i++;const f=document.createElement('div');f.className='cv-hv';f.innerHTML='<img src="'+u+'" alt="">';
-      const im=f.firstChild;const go=()=>{if(!on){f.remove();return;}box.appendChild(f);requestAnimationFrame(()=>f.classList.add('in'));
-        const olds=[...box.querySelectorAll('.cv-hv')].slice(0,-2);olds.forEach(o=>o.remove());t=setTimeout(step,reduce?1400:575);};
-      im.complete?go():(im.onload=go,im.onerror=()=>{t=setTimeout(step,50);});};
-    card.addEventListener('pointerenter',()=>{if(on)return;on=true;pre();clearTimeout(t);t=setTimeout(step,60);});
-    card.addEventListener('pointerleave',()=>{on=false;clearTimeout(t);box.querySelectorAll('.cv-hv').forEach(o=>{o.classList.add('out');setTimeout(()=>o.remove(),450);});});});
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,GAP=575;
+  cards.forEach(card=>{const box=card.querySelector('.card-img');if(!box)return;const list=card.dataset.hv.split(',').filter(Boolean);
+    const imgs=list.map(u=>{const im=new Image();im.decoding='async';return {u,im,ok:false};});let loaded=false,i=0,t=0,sess=0;
+    const load=()=>{if(loaded)return;loaded=true;imgs.forEach(o=>{o.im.onload=()=>{o.ok=true;};o.im.src=o.u;if(o.im.complete)o.ok=true;});};
+    const step=my=>{if(my!==sess)return;let o=null;for(let k=0;k<imgs.length;k++){const c=imgs[(i+k)%imgs.length];if(c.ok){o=c;i=(i+k+1)%imgs.length;break;}}
+      if(!o){t=setTimeout(()=>step(my),80);return;}
+      const f=document.createElement('div');f.className='cv-hv';f.innerHTML='<img src="'+o.u+'" alt="">';box.appendChild(f);
+      void f.offsetWidth;f.classList.add('in');
+      [...box.querySelectorAll('.cv-hv')].slice(0,-2).forEach(x=>x.remove());
+      t=setTimeout(()=>step(my),reduce?1400:GAP);};
+    card.addEventListener('pointerenter',()=>{load();sess++;clearTimeout(t);const my=sess;t=setTimeout(()=>step(my),60);});
+    card.addEventListener('pointerleave',()=>{sess++;clearTimeout(t);box.querySelectorAll('.cv-hv').forEach(o=>{o.classList.add('out');setTimeout(()=>o.remove(),350);});});});
 })();
