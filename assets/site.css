@@ -819,3 +819,8 @@ html[data-theme="dark"] .hx3 .stk-f{background:#1c1c1c;outline-color:rgba(247,24
 .hx3 .stk-f img,.hx3 .stk-f video,.hx3 .stk-k.hov .stk-f img{filter:none!important;opacity:1!important}
 .hx3 .hx-stk{top:calc(var(--bt,40%) - 2vh);bottom:9vh}
 @media (min-width:761px){.hx3 .hx-stk{top:calc(var(--bt,40%) - 10vh);bottom:12vh}}
+/* cards another 25% larger */
+.hx3 .stk-c{width:clamp(150px,17.2vw,312px)}
+@media (max-width:760px){.hx3 .stk-c{width:clamp(88px,26vw,140px)}}
+@media (min-width:761px){.hx3 .hx-stk{top:calc(var(--bt,40%) - 14vh);bottom:10vh}}
+@media (max-width:760px){.hx3 .stk-pv{transform:none}}
