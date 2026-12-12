@@ -811,3 +811,7 @@ html[data-theme="dark"] .hx3 .stk-f{background:#1c1c1c;outline-color:rgba(247,24
 @media (hover:none){.hx3 .stk-k.hov .stk-f img{filter:grayscale(1) contrast(.9) brightness(1.08);opacity:.55}}
 .hx3 .stk-c{width:clamp(96px,11vw,200px);transform:rotateX(-28deg) rotateY(-58deg)}
 @media (max-width:760px){.hx3 .stk-c{width:clamp(56px,17vw,90px)}}
+/* clearer faces (reference perspective) and cards 25% larger */
+.hx3 .stk-c{width:clamp(120px,13.75vw,250px);transform:rotateX(-22deg) rotateY(-34deg)}
+@media (max-width:760px){.hx3 .stk-c{width:clamp(70px,21vw,112px)}}
+@media (max-width:760px){.hx3 .stk-pv{transform:translateX(5vw)}}
