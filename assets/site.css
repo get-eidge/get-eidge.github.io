@@ -786,3 +786,5 @@ html[data-theme="dark"] .tr-cur,html[data-theme="dark"].tr-in body::after{backgr
 /* faster curtain */
 .tr-cur{transition-duration:.3s}
 html.tr-in body::after{animation-duration:.45s;animation-delay:0s}
+/* mask tall enough for descenders (g, p, y) */
+.rl .ln{padding-bottom:.28em;margin-bottom:-.28em;padding-top:.06em;margin-top:-.06em}
