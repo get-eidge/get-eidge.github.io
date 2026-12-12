@@ -437,8 +437,8 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     const pre=()=>list.forEach(u=>{const im=new Image();im.src=u;});
     const step=()=>{if(!on)return;const u=list[i%list.length];i++;const f=document.createElement('div');f.className='cv-hv';f.innerHTML='<img src="'+u+'" alt="">';
       const im=f.firstChild;const go=()=>{if(!on){f.remove();return;}box.appendChild(f);requestAnimationFrame(()=>f.classList.add('in'));
-        const olds=[...box.querySelectorAll('.cv-hv')].slice(0,-2);olds.forEach(o=>o.remove());t=setTimeout(step,reduce?1400:1150);};
+        const olds=[...box.querySelectorAll('.cv-hv')].slice(0,-2);olds.forEach(o=>o.remove());t=setTimeout(step,reduce?1400:575);};
       im.complete?go():(im.onload=go,im.onerror=()=>{t=setTimeout(step,50);});};
-    card.addEventListener('pointerenter',()=>{if(on)return;on=true;pre();clearTimeout(t);t=setTimeout(step,120);});
+    card.addEventListener('pointerenter',()=>{if(on)return;on=true;pre();clearTimeout(t);t=setTimeout(step,60);});
     card.addEventListener('pointerleave',()=>{on=false;clearTimeout(t);box.querySelectorAll('.cv-hv').forEach(o=>{o.classList.add('out');setTimeout(()=>o.remove(),450);});});});
 })();
