@@ -432,7 +432,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
 // Branding covers: on hover, the project's own images take over one after another with the hero's corner reveal
 (function(){const cards=[...document.querySelectorAll('.card[data-hv]')];if(!cards.length||matchMedia('(hover: none)').matches)return;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,GAP=575;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,GAP=400;
   cards.forEach(card=>{const box=card.querySelector('.card-img');if(!box)return;const list=card.dataset.hv.split(',').filter(Boolean);
     const imgs=list.map(e=>{const [u,pos]=e.split('@');const xy=(pos||'50:50').split(':');const im=new Image();im.decoding='async';return {u,pos:xy[0]+'% '+xy[1]+'%',im,ok:false};});let loaded=false,i=0,t=0,sess=0;
     const load=()=>{if(loaded)return;loaded=true;imgs.forEach(o=>{o.im.onload=()=>{o.ok=true;};o.im.src=o.u;if(o.im.complete)o.ok=true;});};

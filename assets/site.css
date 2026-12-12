@@ -856,3 +856,6 @@ html[data-theme="dark"] .hx3 .stk-f{background:#1c1c1c;outline-color:rgba(247,24
 .card[data-hv]:hover .card-img > img{transform:none}
 .card .card-img .cv-hv img{transform:scale(1.1)!important}
 .card .card-img .cv-hv.in img{transform:scale(1)!important}
+/* hover slideshow a bit faster */
+.card-img .cv-hv{transition:clip-path .3s cubic-bezier(.65,0,.35,1),opacity .25s}
+.card .card-img .cv-hv img{transition:transform 1s cubic-bezier(.16,1,.3,1)}
