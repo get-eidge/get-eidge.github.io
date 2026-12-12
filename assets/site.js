@@ -224,28 +224,27 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   b.addEventListener('click',()=>{const n=b.dataset.next;H.classList.add('theme-anim');H.setAttribute('data-theme',n);try{localStorage.setItem('eidge-theme',n);localStorage.setItem('theme',n==='dark'?'dark':'light');}catch(e){}sync();setTimeout(()=>H.classList.remove('theme-anim'),600);});})();
 })();
 // hero stage: a strip of photos with one-word captions (editorial agency layout), big title along the bottom
-// About hero: 3D radial gallery (spokes around a vertical axis, tilted; mouse/drag to turn) - replaces the photo windows
+// About hero: isometric card stack (Airam Studio style). Auto: opens at a card of the current word; hover lifts; click selects.
 (function(){const hero=document.querySelector('.hx3');if(!hero||!document.getElementById('hxBg'))return;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,N=8;
-  const box=document.createElement('div');box.className='hx-rad';box.innerHTML='<div class="rad-pv"><div class="rad-sc"><div class="rad-in"></div></div></div>';
-  hero.insertBefore(box,hero.querySelector('.hero-in'));const sc=box.querySelector('.rad-sc'),inr=box.querySelector('.rad-in');
-  const sp=[];for(let i=0;i<N;i++){const d=document.createElement('div');d.className='rad-sp';d.style.setProperty('--i',i);d.innerHTML='<div class="rad-f"></div><div class="rad-f rad-b"></div>';inr.appendChild(d);sp.push(d);}
-  const media=u=>/\.mp4$/.test(u)?'<video src="'+u+'" muted loop playsinline autoplay></video>':'<img src="'+u+'" alt="" decoding="async">';
-  let open=false,first=true;const spread=on=>sp.forEach((d,i)=>{d.style.transform='rotateY('+(on?i*360/N:0)+'deg) translateX(var(--r))';});
-  spread(false);
-  window.__rad=(urls)=>{const fill=()=>{sp.forEach((d,i)=>{const u=urls[i%urls.length];d.querySelectorAll('.rad-f').forEach(f=>{if(f.dataset.u!==u){f.dataset.u=u;f.innerHTML=media(u);}});});};
-    if(first||reduce){first=false;fill();requestAnimationFrame(()=>requestAnimationFrame(()=>{box.classList.add('on');spread(true);}));return;}
-    box.classList.add('fold');spread(false);setTimeout(()=>{fill();box.classList.remove('fold');spread(true);},520);};
-  // rotation: slow auto turn + pointer tilt + drag
-  let ry=0,vy=.06,tx=0,ty=0,cx=0,cy=0,drag=null,moved=0;
-  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;
-    if(drag){const dx=e.clientX-drag.x;moved+=Math.abs(dx);ry+=dx*.35;vy=dx*.35;drag.x=e.clientX;}});
-  box.addEventListener('pointerdown',e=>{drag={x:e.clientX};moved=0;box.setPointerCapture(e.pointerId);box.classList.add('grab');});
-  const up=()=>{if(!drag)return;drag=null;box.classList.remove('grab');};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
-  box.addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault();}},true);
-  hero.addEventListener('pointerleave',()=>{tx=0;ty=0;});
-  (function tick(){if(!drag){vy+=(.06-vy)*.04;ry+=reduce?0:vy;}cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
-    sc.style.transform='rotateX('+(-20+cy*-14)+'deg) rotateZ(-15deg) rotateY('+(ry+cx*50)+'deg)';requestAnimationFrame(tick);})();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const box=document.createElement('div');box.className='hx-stk';box.innerHTML='<div class="stk-pv"><div class="stk-c"></div></div>';
+  hero.insertBefore(box,hero.querySelector('.hero-in'));const C=box.querySelector('.stk-c');
+  let cards=[],sel=-1,hov=-1,built=false,hold=false;
+  const media=u=>/\.mp4$/.test(u)?'<video src="'+u+'" muted loop playsinline autoplay preload="metadata"></video>':'<img src="'+u+'" alt="" loading="lazy" decoding="async">';
+  const lay=()=>{const n=cards.length;if(!n)return;const cw=C.offsetWidth||200,g=Math.max(6,cw*.1),G=sel<0?g:cw*1.05;
+    const zs=cards.map((c,j)=>-(j*g+(sel>=0&&j>=sel?G-g:0)+(sel>=0&&j>sel?G-g:0)));const L=-zs[n-1];
+    cards.forEach((c,j)=>{const d=hov<0?0:Math.abs(j-hov),lift=hov<0||d>2?0:[-.16,-.07,-.025][d];
+      c.el.style.transform='translate3d(0,'+(lift*100)+'%,'+(zs[j]+L/2)+'px)';c.el.classList.toggle('sel',j===sel);c.el.classList.toggle('hov',j===hov);});};
+  const build=all=>{built=true;all.forEach((urls,si)=>urls.forEach((u,k)=>{const el=document.createElement('button');el.type='button';el.className='stk-k';el.setAttribute('aria-label','image');
+      el.innerHTML='<span class="stk-f">'+media(u)+'</span>';C.appendChild(el);const o={el,si,k};cards.push(o);
+      el.addEventListener('pointerenter',()=>{hov=cards.indexOf(o);hold=true;lay();});
+      el.addEventListener('click',e=>{e.stopPropagation();sel=cards.indexOf(o);lay();if(window.__scene)window.__scene(o.si);});}));
+    C.addEventListener('pointerleave',()=>{hov=-1;hold=false;lay();});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('on')));};
+  window.__stk=(si,all)=>{if(!built)build(all);const own=cards.filter(c=>c.si===si);if(!own.length)return;
+    const cur=cards[sel];if(cur&&cur.si===si){lay();return;}
+    sel=cards.indexOf(own[Math.floor(own.length/2)]);lay();};
+  window.__stkHold=()=>hold;addEventListener('resize',lay);
 })();
 (function(){const cv=document.getElementById('hxBg');if(!cv)return;let ctx=cv.getContext('2d');const HT=document.documentElement;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -351,10 +350,10 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     const now=performance.now();for(const w of wins)if(!w.out)w.out=now;const old=wins.filter(w=>w.out);
     size();si=i;const n=(mob?LM:LD).length;tpl=i===0?0:(tpl+1)%n;
     const sl=slots(ims.length);const t0=now+(old.length?160:0);
-    const nw=window.__rad?[]:sl.map((rc,k)=>makeWin(rc,ims[k],SC[i].c[k],instant?now-5000:t0+k*120));if(window.__rad)window.__rad(SC[i].im.map(url),B,D);
+    const nw=window.__stk?[]:sl.map((rc,k)=>makeWin(rc,ims[k],SC[i].c[k],instant?now-5000:t0+k*120));if(window.__stk)window.__stk(i,SC.map(q=>q.im.map(url)));
     wins=old.concat(nw);setTimeout(()=>{wins=wins.filter(w=>!w.out);},650);
     if(role){window.scramble&&!reduce?window.scramble(role,SC[i].t,300):role.textContent=SC[i].t;}
-    if(!reduce&&!window.__dmode)timer=setTimeout(function nx(){if((window.__dp||0)>.01){timer=setTimeout(nx,400);return;}scene((si+1)%SC.length);},2000);}
+    if(!reduce&&!window.__dmode)timer=setTimeout(function nx(){if((window.__dp||0)>.01||(window.__stkHold&&window.__stkHold())){timer=setTimeout(nx,400);return;}scene((si+1)%SC.length);},2000);}
   window.__scene=i=>{if(i!==si)scene(i,true);};window.__nScenes=SC.length;
   // intro: the eidge logo, as is, on the black stage
   const morphImg=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src='assets/brand/morph.webp?v=2';});
