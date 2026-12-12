@@ -771,3 +771,15 @@ main{--ind:clamp(24px,4.5vw,90px)}
 main .pg-next{padding-left:calc(var(--m) + var(--ind))!important;padding-right:calc(var(--m) + var(--ind))!important}
 @media (max-width:760px){main .pg-next{padding-left:var(--m)!important;padding-right:var(--m)!important}}
 
+/* page transition (sparkpark): dark panel rises to cover, next page lifts it away */
+.tr-cur{position:fixed;inset:0;z-index:9999;background:#0e0e0e;pointer-events:none;transform:translateY(100%);transition:transform .55s cubic-bezier(.7,0,.84,0)}
+.tr-cur.on{transform:translateY(0)}
+html.tr-in body::after{content:"";position:fixed;inset:0;z-index:9999;background:#0e0e0e;pointer-events:none;animation:trOut .75s cubic-bezier(.16,1,.3,1) .05s both}
+@keyframes trOut{from{transform:translateY(0)}to{transform:translateY(-100%)}}
+html[data-theme="dark"] .tr-cur,html[data-theme="dark"].tr-in body::after{background:#f7f7f6}
+/* text roll (sparkpark): each line rises out of its own mask */
+.rl .ln{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
+.rl .li{display:inline-block;will-change:transform;transform:translateY(115%);transition:transform .55s cubic-bezier(.32,0,.67,0) calc(var(--i,0)*40ms)}
+.rl.in .li{transform:none;transition:transform 1.15s cubic-bezier(.16,1,.3,1) calc(var(--i,0)*75ms)}
+.rl-wait{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.rl .li{transform:none!important;transition:none!important}html.tr-in body::after{display:none}}

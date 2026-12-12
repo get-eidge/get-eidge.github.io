@@ -284,3 +284,4 @@ html.np-fly .nav .logo>*{opacity:0}
 .np #contact{padding-bottom:clamp(32px,2.8vw,48px)!important}
 main.page-index ~ .foot.slim{margin-top:0}
 .np #contact{padding-bottom:clamp(36px,3vw,48px)!important}
+.np #services .intro-t{display:block}
