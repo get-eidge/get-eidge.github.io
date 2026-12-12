@@ -396,3 +396,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   wa.addEventListener('click',e=>{if(!desk())return;e.preventDefault();e.stopImmediatePropagation();nav.classList.toggle('sub-open');});
   document.addEventListener('click',e=>{if(!nav.contains(e.target))nav.classList.remove('sub-open');});
   addEventListener('keydown',e=>{if(e.key==='Escape')nav.classList.remove('sub-open');});})();
+// About portrait: nav in plain white while it sits on the photo
+(function(){const ph=document.querySelector('.ab-photo'),nav=document.querySelector('.nav');if(!ph||!nav)return;
+  const f=()=>{const ov=document.querySelector('.ab-over');const t=ov?ov.getBoundingClientRect().top:0;nav.classList.toggle('on-photo',t>60);};
+  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();

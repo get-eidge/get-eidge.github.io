@@ -788,3 +788,11 @@ html[data-theme="dark"] .tr-cur,html[data-theme="dark"].tr-in body::after{backgr
 html.tr-in body::after{animation-duration:.45s;animation-delay:0s}
 /* mask tall enough for descenders (g, p, y) */
 .rl .ln{padding-bottom:.28em;margin-bottom:-.28em;padding-top:.06em;margin-top:-.06em}
+/* About: full-bleed portrait pinned under the page; everything after it slides up over it (gob.earth) */
+.ab-photo{position:sticky;top:0;height:100svh;z-index:0;margin:0;overflow:hidden;background:#1aa3d6}
+.ab-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ab-over{position:relative;z-index:1;background:var(--paper)}
+.nav.on-photo{mix-blend-mode:normal;color:#fff}
+@media (max-width:760px){.ab-photo{height:auto;aspect-ratio:20445/14112}.ab-photo img{height:auto}}
+main.page-about>*:not(.ab-photo){position:relative;z-index:1;background:var(--paper)}
+main.page-about~.foot{position:relative;z-index:1;background:var(--paper)}
