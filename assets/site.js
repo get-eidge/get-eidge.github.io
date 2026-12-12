@@ -227,7 +227,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
 (function(){const cv=document.getElementById('hxBg');if(!cv)return;let ctx=cv.getContext('2d');const HT=document.documentElement;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SC=[
-    {t:'Brand Builder',d:2000,im:['me','b_ai','b_astote','b_gcgc','w:p029_0','w:p018_7'],c:['that’s me','packaging','identity','merch','digital','campaign']},
+    {t:'Brand Builder',d:2000,im:['b_ai','b_astote','b_gcgc','w:p029_0','w:p018_7'],c:['packaging','identity','merch','digital','campaign']},
     {t:'Graphic Designer',d:2000,im:['g:social/bk-2','g:social/bk-3','g:social/shewins-1','g:social/roots-3|r'],c:[]},
     {t:'AI Buddy',d:2000,im:['v:ai_cloud','ai_claude','ai_squig'],c:[]},
     {t:'Street Photographer',im:['p67','p66','p70','p77'],c:[]},
