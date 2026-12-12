@@ -824,7 +824,3 @@ html[data-theme="dark"] .hx3 .stk-f{background:#1c1c1c;outline-color:rgba(247,24
 @media (max-width:760px){.hx3 .stk-c{width:clamp(88px,26vw,140px)}}
 @media (min-width:761px){.hx3 .hx-stk{top:calc(var(--bt,40%) - 14vh);bottom:10vh}}
 @media (max-width:760px){.hx3 .stk-pv{transform:none}}
-
-/* stack anchored to the title: front card starts on the title's left edge, sits at the bottom of the hero */
-.hx3 .hx-stk{top:calc(var(--bt,40%) + 2vh)!important;bottom:0!important}
-.hx3 .stk-pv{transform:none}
