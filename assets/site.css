@@ -824,3 +824,10 @@ html[data-theme="dark"] .hx3 .stk-f{background:#1c1c1c;outline-color:rgba(247,24
 @media (max-width:760px){.hx3 .stk-c{width:clamp(88px,26vw,140px)}}
 @media (min-width:761px){.hx3 .hx-stk{top:calc(var(--bt,40%) - 14vh);bottom:10vh}}
 @media (max-width:760px){.hx3 .stk-pv{transform:none}}
+/* About hero text centred above the stack */
+.page-about .hx3 .h-big{left:var(--m)!important;right:var(--m)!important;text-align:center;align-items:center}
+.page-about .hx3 .h-some .sw,.page-about .hx3 .h-some .role{display:block;text-align:center}
+.page-about .hx3 .hx-meta{left:var(--m)!important;right:var(--m)!important;display:flex;justify-content:center;text-align:center}
+@media (min-width:761px){.page-about .hx3 .hx-stk{top:calc(var(--bt,40%) - 9vh);bottom:2vh}}
+@media (min-width:761px){.page-about .hx3 .hx-stk{top:calc(var(--bt,40%) - 2vh);bottom:1vh}}
+@media (min-width:761px){.hx3 .stk-c{width:clamp(150px,min(17.2vw,25vh),312px)}}
