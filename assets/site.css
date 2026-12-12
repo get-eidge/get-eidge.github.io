@@ -815,3 +815,7 @@ html[data-theme="dark"] .hx3 .stk-f{background:#1c1c1c;outline-color:rgba(247,24
 .hx3 .stk-c{width:clamp(120px,13.75vw,250px);transform:rotateX(-22deg) rotateY(-34deg)}
 @media (max-width:760px){.hx3 .stk-c{width:clamp(70px,21vw,112px)}}
 @media (max-width:760px){.hx3 .stk-pv{transform:translateX(5vw)}}
+/* all stack images in full colour */
+.hx3 .stk-f img,.hx3 .stk-f video,.hx3 .stk-k.hov .stk-f img{filter:none!important;opacity:1!important}
+.hx3 .hx-stk{top:calc(var(--bt,40%) - 2vh);bottom:9vh}
+@media (min-width:761px){.hx3 .hx-stk{top:calc(var(--bt,40%) - 10vh);bottom:12vh}}
