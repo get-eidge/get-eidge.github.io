@@ -430,3 +430,15 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
 (function(){const ph=document.querySelector('.ab-photo'),nav=document.querySelector('.nav');if(!ph||!nav)return;
   const f=()=>{const ov=document.querySelector('.ab-over');const t=ov?ov.getBoundingClientRect().top:0;nav.classList.toggle('on-photo',t>60);};
   addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
+// Branding covers: on hover, the project's own images take over one after another with the hero's corner reveal
+(function(){const cards=[...document.querySelectorAll('.card[data-hv]')];if(!cards.length||matchMedia('(hover: none)').matches)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cards.forEach(card=>{const box=card.querySelector('.card-img');if(!box)return;const list=card.dataset.hv.split(',').filter(Boolean);let i=0,t=0,on=false;
+    const pre=()=>list.forEach(u=>{const im=new Image();im.src=u;});
+    const step=()=>{if(!on)return;const u=list[i%list.length];i++;const f=document.createElement('div');f.className='cv-hv';f.innerHTML='<img src="'+u+'" alt="">';
+      const im=f.firstChild;const go=()=>{if(!on){f.remove();return;}box.appendChild(f);requestAnimationFrame(()=>f.classList.add('in'));
+        const olds=[...box.querySelectorAll('.cv-hv')].slice(0,-2);olds.forEach(o=>o.remove());t=setTimeout(step,reduce?1400:1150);};
+      im.complete?go():(im.onload=go,im.onerror=()=>{t=setTimeout(step,50);});};
+    card.addEventListener('pointerenter',()=>{if(on)return;on=true;pre();clearTimeout(t);t=setTimeout(step,120);});
+    card.addEventListener('pointerleave',()=>{on=false;clearTimeout(t);box.querySelectorAll('.cv-hv').forEach(o=>{o.classList.add('out');setTimeout(()=>o.remove(),450);});});});
+})();
