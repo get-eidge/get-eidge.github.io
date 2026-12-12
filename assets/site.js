@@ -224,6 +224,29 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   b.addEventListener('click',()=>{const n=b.dataset.next;H.classList.add('theme-anim');H.setAttribute('data-theme',n);try{localStorage.setItem('eidge-theme',n);localStorage.setItem('theme',n==='dark'?'dark':'light');}catch(e){}sync();setTimeout(()=>H.classList.remove('theme-anim'),600);});})();
 })();
 // hero stage: a strip of photos with one-word captions (editorial agency layout), big title along the bottom
+// About hero: 3D radial gallery (spokes around a vertical axis, tilted; mouse/drag to turn) - replaces the photo windows
+(function(){const hero=document.querySelector('.hx3');if(!hero||!document.getElementById('hxBg'))return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,N=8;
+  const box=document.createElement('div');box.className='hx-rad';box.innerHTML='<div class="rad-pv"><div class="rad-sc"><div class="rad-in"></div></div></div>';
+  hero.insertBefore(box,hero.querySelector('.hero-in'));const sc=box.querySelector('.rad-sc'),inr=box.querySelector('.rad-in');
+  const sp=[];for(let i=0;i<N;i++){const d=document.createElement('div');d.className='rad-sp';d.style.setProperty('--i',i);d.innerHTML='<div class="rad-f"></div><div class="rad-f rad-b"></div>';inr.appendChild(d);sp.push(d);}
+  const media=u=>/\.mp4$/.test(u)?'<video src="'+u+'" muted loop playsinline autoplay></video>':'<img src="'+u+'" alt="" decoding="async">';
+  let open=false,first=true;const spread=on=>sp.forEach((d,i)=>{d.style.transform='rotateY('+(on?i*360/N:0)+'deg) translateX(var(--r))';});
+  spread(false);
+  window.__rad=(urls)=>{const fill=()=>{sp.forEach((d,i)=>{const u=urls[i%urls.length];d.querySelectorAll('.rad-f').forEach(f=>{if(f.dataset.u!==u){f.dataset.u=u;f.innerHTML=media(u);}});});};
+    if(first||reduce){first=false;fill();requestAnimationFrame(()=>requestAnimationFrame(()=>{box.classList.add('on');spread(true);}));return;}
+    box.classList.add('fold');spread(false);setTimeout(()=>{fill();box.classList.remove('fold');spread(true);},520);};
+  // rotation: slow auto turn + pointer tilt + drag
+  let ry=0,vy=.06,tx=0,ty=0,cx=0,cy=0,drag=null,moved=0;
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;
+    if(drag){const dx=e.clientX-drag.x;moved+=Math.abs(dx);ry+=dx*.35;vy=dx*.35;drag.x=e.clientX;}});
+  box.addEventListener('pointerdown',e=>{drag={x:e.clientX};moved=0;box.setPointerCapture(e.pointerId);box.classList.add('grab');});
+  const up=()=>{if(!drag)return;drag=null;box.classList.remove('grab');};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  box.addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault();}},true);
+  hero.addEventListener('pointerleave',()=>{tx=0;ty=0;});
+  (function tick(){if(!drag){vy+=(.06-vy)*.04;ry+=reduce?0:vy;}cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+    sc.style.transform='rotateX('+(-20+cy*-14)+'deg) rotateZ(-15deg) rotateY('+(ry+cx*50)+'deg)';requestAnimationFrame(tick);})();
+})();
 (function(){const cv=document.getElementById('hxBg');if(!cv)return;let ctx=cv.getContext('2d');const HT=document.documentElement;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SC=[
@@ -328,7 +351,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     const now=performance.now();for(const w of wins)if(!w.out)w.out=now;const old=wins.filter(w=>w.out);
     size();si=i;const n=(mob?LM:LD).length;tpl=i===0?0:(tpl+1)%n;
     const sl=slots(ims.length);const t0=now+(old.length?160:0);
-    const nw=sl.map((rc,k)=>makeWin(rc,ims[k],SC[i].c[k],instant?now-5000:t0+k*120));
+    const nw=window.__rad?[]:sl.map((rc,k)=>makeWin(rc,ims[k],SC[i].c[k],instant?now-5000:t0+k*120));if(window.__rad)window.__rad(SC[i].im.map(url),B,D);
     wins=old.concat(nw);setTimeout(()=>{wins=wins.filter(w=>!w.out);},650);
     if(role){window.scramble&&!reduce?window.scramble(role,SC[i].t,300):role.textContent=SC[i].t;}
     if(!reduce&&!window.__dmode)timer=setTimeout(function nx(){if((window.__dp||0)>.01){timer=setTimeout(nx,400);return;}scene((si+1)%SC.length);},2000);}
