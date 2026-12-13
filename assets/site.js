@@ -230,7 +230,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   const box=document.createElement('div');box.className='hx-stk';box.innerHTML='<div class="stk-pv"><div class="stk-c"></div></div>';
   hero.insertBefore(box,hero.querySelector('.hero-in'));const C=box.querySelector('.stk-c');
   let cards=[],sel=-1,hov=-1,built=false,hold=false;const rounds={};
-  const media=u=>/\.mp4$/.test(u)?'<video src="'+u+'" muted loop playsinline autoplay preload="metadata"></video>':'<img src="'+u+'" alt="" loading="lazy" decoding="async">';
+  const media=u=>/\.mp4$/.test(u)?'<video src="'+u+'" muted loop playsinline autoplay preload="auto"></video>':'<img src="'+u+'" alt="" decoding="async">';
   const lay=()=>{const n=cards.length;if(!n)return;const cw=C.offsetWidth||200,g=Math.max(8,cw*.11),Gf=sel<0?g:cw*1.1,Gb=sel<0?g:cw*.45;
     const zs=cards.map((c,j)=>-(j*g+(sel>=0&&j>=sel?Gf-g:0)+(sel>=0&&j>sel?Gb-g:0)));const L=-zs[n-1];
     cards.forEach((c,j)=>{const d=hov<0?0:Math.abs(j-hov),lift=hov<0||d>2?0:[-.16,-.07,-.025][d];
@@ -431,7 +431,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   const f=()=>{const ov=document.querySelector('.ab-over');const t=ov?ov.getBoundingClientRect().top:0;nav.classList.toggle('on-photo',t>60);};
   addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
 // Branding covers: on hover, the project's own images take over one after another with the hero's corner reveal
-(function(){const cards=[...document.querySelectorAll('.card[data-hv]')];if(!cards.length||matchMedia('(hover: none)').matches)return;
+(function(){const cards=[...document.querySelectorAll('.card[data-hv]')];if(!cards.length)return;const touch=matchMedia('(hover: none)').matches;const io=touch&&window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>e.target.__hv&&e.target.__hv(e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'}):null;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,GAP=400;
   cards.forEach(card=>{const box=card.querySelector('.card-img');if(!box)return;const list=card.dataset.hv.split(',').filter(Boolean);
     const imgs=list.map(e=>{const [u,pos]=e.split('@');const xy=(pos||'50:50').split(':');const im=new Image();im.decoding='async';return {u,pos:xy[0]+'% '+xy[1]+'%',im,ok:false};});let loaded=false,i=0,t=0,sess=0;
@@ -442,8 +442,10 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
       void f.offsetWidth;f.classList.add('in');
       [...box.querySelectorAll('.cv-hv')].slice(0,-2).forEach(x=>x.remove());
       if(imgs.length>1)t=setTimeout(()=>step(my),reduce?1400:GAP);};
-    card.addEventListener('pointerenter',()=>{load();sess++;clearTimeout(t);const my=sess;t=setTimeout(()=>step(my),60);});
-    card.addEventListener('pointerleave',()=>{sess++;clearTimeout(t);box.querySelectorAll('.cv-hv').forEach(o=>{o.classList.add('out');setTimeout(()=>o.remove(),350);});});});
+    const start=()=>{load();sess++;clearTimeout(t);const my=sess;t=setTimeout(()=>step(my),60);};
+    const stop=()=>{sess++;clearTimeout(t);box.querySelectorAll('.cv-hv').forEach(o=>{o.classList.add('out');setTimeout(()=>o.remove(),350);});};
+    if(io){card.__hv=on=>on?start():stop();io.observe(card);}
+    else{card.addEventListener('pointerenter',start);card.addEventListener('pointerleave',stop);}});
 })();
 /* editorial stack: each card just tall enough to cover the cards behind it */
 (function(){var s=document.querySelector('.ed-stack');if(!s)return;

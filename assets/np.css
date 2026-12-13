@@ -285,3 +285,10 @@ html.np-fly .nav .logo>*{opacity:0}
 main.page-index ~ .foot.slim{margin-top:0}
 .np #contact{padding-bottom:clamp(36px,3vw,48px)!important}
 .np #services .intro-t{display:block}
+/* mobile: clients 3 per row, smaller */
+@media (max-width:700px){
+ .np #clients .np-logos{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}
+ .np #clients .np-logos li{aspect-ratio:1.5;justify-content:center!important}
+ .np #clients .np-logos img{max-width:74%!important;max-height:56px!important}
+ .np #clients .np-logos li:last-child:nth-child(3n+1){grid-column:2}
+}
