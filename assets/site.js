@@ -408,13 +408,13 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   const base=img.getAttribute('src').split('assets/')[0];const m=document.createElement('span');m.className='logo-m';m.setAttribute('aria-hidden','true');
   m.style.setProperty('--sheet',"url('"+new URL(base+'assets/brand/morph.webp?v=2',location.href).href+"')");
   const pre=new Image();pre.onload=()=>{img.style.display='none';a.appendChild(m);init();};pre.src=base+'assets/brand/morph.webp?v=2';
-  const N=52,set=f=>{m.style.webkitMaskPosition=m.style.maskPosition=((f%8)/7*100)+'% '+(Math.floor(f/8)/6*100)+'%';};
+  const N=40,S0=17,set=f=>{m.style.webkitMaskPosition=m.style.maskPosition=((f%8)/7*100)+'% '+(Math.floor(f/8)/6*100)+'%';};
   let cur=N,raf=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const play=(from,to,done)=>{cancelAnimationFrame(raf);const t0=performance.now(),dir=to>from?1:-1,n=Math.abs(to-from);
-    const st=now=>{const k=Math.min(n,Math.floor((now-t0)/40));cur=from+dir*k;set(cur);if(k<n)raf=requestAnimationFrame(st);else if(done)done();};raf=requestAnimationFrame(st);};
+    const st=now=>{const k=Math.min(n,Math.floor((now-t0)/36));cur=from+dir*k;set(cur);if(k<n)raf=requestAnimationFrame(st);else if(done)done();};raf=requestAnimationFrame(st);};
   function init(){set(N);if(reduce)return;let first=false;try{first=!sessionStorage.getItem('eidge-nav-morph');sessionStorage.setItem('eidge-nav-morph','1');}catch(e){}
-    if(first&&document.getElementById('npIntro'))first=false;if(first){set(0);setTimeout(()=>play(0,N),document.documentElement.classList.contains('hx-intro')?5900:600);}
-    a.addEventListener('mouseenter',()=>play(cur,0));a.addEventListener('mouseleave',()=>play(cur,N));}
+    if(first&&document.getElementById('npIntro'))first=false;if(first){set(S0);setTimeout(()=>play(S0,N),document.documentElement.classList.contains('hx-intro')?5900:600);}
+    a.addEventListener('mouseenter',()=>play(Math.max(cur,S0),S0));a.addEventListener('mouseleave',()=>play(cur,N));}
 })();
 // editorial stack: each pinned card leaves its full header (number, title, client) visible
 (function(){const st=document.querySelector('.ed-stack');if(!st)return;
