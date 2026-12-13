@@ -445,3 +445,10 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
     card.addEventListener('pointerenter',()=>{load();sess++;clearTimeout(t);const my=sess;t=setTimeout(()=>step(my),60);});
     card.addEventListener('pointerleave',()=>{sess++;clearTimeout(t);box.querySelectorAll('.cv-hv').forEach(o=>{o.classList.add('out');setTimeout(()=>o.remove(),350);});});});
 })();
+/* editorial stack: each card just tall enough to cover the cards behind it */
+(function(){var s=document.querySelector('.ed-stack');if(!s)return;
+function fit(){var c=[].slice.call(s.querySelectorAll('.ed'));if(!c.length)return;
+var tab=parseFloat(getComputedStyle(s).getPropertyValue('--tab'))||0;
+c.forEach(function(e){e.style.minHeight=''});var h=c.map(function(e){return e.offsetHeight});
+for(var i=1;i<c.length;i++){var need=0;for(var j=0;j<i;j++)need=Math.max(need,h[j]-(i-j)*tab);if(need>h[i]){h[i]=Math.ceil(need);c[i].style.minHeight=h[i]+'px'}}}
+fit();addEventListener('load',fit);addEventListener('resize',fit);if(window.ResizeObserver){var ro=new ResizeObserver(fit);[].forEach.call(s.querySelectorAll('.ed-pages'),function(e){ro.observe(e)})}})();

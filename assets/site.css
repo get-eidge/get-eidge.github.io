@@ -857,4 +857,3 @@ html[data-theme="dark"] .hx3 .stk-f{background:#1c1c1c;outline-color:rgba(247,24
 /* hover slideshow a bit faster */
 .card-img .cv-hv{transition:clip-path .3s cubic-bezier(.65,0,.35,1),opacity .25s}
 .card .card-img .cv-hv img{transition:transform 1s cubic-bezier(.16,1,.3,1)}
-.ed-stack .ed{min-height:calc(100svh - var(--top) - var(--i)*var(--tab))}
