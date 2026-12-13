@@ -425,7 +425,6 @@ html[data-theme="dark"] .marks,html[data-theme="dark"] .marks li{border-color:#2
 html[data-theme="dark"] .marks li:hover{background:#181716}
 html[data-theme="dark"] .marks img{filter:invert(1)}
 html[data-theme="dark"] .clients img{filter:brightness(0) invert(1);opacity:.88}
-html[data-theme="dark"] .pg img{filter:brightness(.88)}
 @media (max-width:860px){.nav>.logo,.nav>.menu-btn,.nav>.nav-r{grid-row:1}.nav-r{justify-self:end}}
 /* social — individual posts, no backgrounds */
 .sms{display:flex;flex-direction:column;gap:clamp(48px,6vw,104px)}
@@ -440,7 +439,6 @@ html[data-theme="dark"] .pg img{filter:brightness(.88)}
 .sm-g.sq li{aspect-ratio:1}
 .sm-g.bk{grid-template-columns:1fr 1fr 1.125fr}
 .sm-g.bk li.story{grid-column:3;grid-row:1/span 2;aspect-ratio:auto}
-html[data-theme="dark"] .sm-g img{filter:brightness(.92)}
 @media (prefers-reduced-motion:reduce){.sm-g img{transition:none}}
 .home-cv .cv-grid{grid-template-columns:1fr 1fr}
 .say-xp{margin-top:clamp(48px,6vw,96px);font-size:15px;line-height:1.6}
