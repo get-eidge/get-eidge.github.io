@@ -860,3 +860,12 @@ html[data-theme="dark"] .hx3 .stk-f{background:#1c1c1c;outline-color:rgba(247,24
 /* mobile About portrait: half the screen, zoomed in */
 @media (max-width:760px){.ab-photo{height:52svh!important;aspect-ratio:auto!important}.ab-photo img{height:100%!important;width:100%;object-fit:cover;object-position:50% 28%}}
 .page-contact ~ .foot{display:none}
+/* About: scroll cue */
+.ab-cue{position:absolute;left:50%;bottom:clamp(20px,4svh,44px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;padding:6px 10px;color:#fff;font:500 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;z-index:2;transition:opacity .4s,transform .4s;animation:cueIn .8s 1s both cubic-bezier(.16,1,.3,1)}
+.ab-cue i{position:relative;width:1px;height:44px;background:rgba(255,255,255,.35);overflow:hidden}
+.ab-cue i::after{content:'';position:absolute;left:0;top:0;width:1px;height:45%;background:#fff;animation:cueRun 1.6s cubic-bezier(.65,0,.35,1) infinite}
+.ab-cue.gone{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+@keyframes cueRun{0%{transform:translateY(-100%)}100%{transform:translateY(230%)}}
+@keyframes cueIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (max-width:760px){.ab-cue{bottom:14px;gap:8px;font-size:11px}.ab-cue i{height:28px}}
+@media (prefers-reduced-motion:reduce){.ab-cue i::after{animation:none;height:100%}}

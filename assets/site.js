@@ -454,3 +454,7 @@ var tab=parseFloat(getComputedStyle(s).getPropertyValue('--tab'))||0;
 c.forEach(function(e){e.style.minHeight=''});var h=c.map(function(e){return e.offsetHeight});
 for(var i=1;i<c.length;i++){var need=0;for(var j=0;j<i;j++)need=Math.max(need,h[j]-(i-j)*tab);if(need>h[i]){h[i]=Math.ceil(need);c[i].style.minHeight=h[i]+'px'}}}
 fit();addEventListener('load',fit);addEventListener('resize',fit);if(window.ResizeObserver){var ro=new ResizeObserver(fit);[].forEach.call(s.querySelectorAll('.ed-pages'),function(e){ro.observe(e)})}})();
+/* About: scroll cue on the portrait */
+(function(){const ph=document.querySelector('.ab-photo');if(!ph)return;const c=document.createElement('button');c.type='button';c.className='ab-cue';c.setAttribute('aria-label','Scroll down');c.innerHTML='<span>Scroll</span><i></i>';ph.appendChild(c);
+  c.addEventListener('click',()=>{const n=ph.nextElementSibling;scrollTo({top:n?n.getBoundingClientRect().top+scrollY-60:innerHeight,behavior:'smooth'})});
+  const up=()=>c.classList.toggle('gone',scrollY>40);addEventListener('scroll',up,{passive:true});up();})();
