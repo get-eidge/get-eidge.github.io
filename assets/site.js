@@ -454,3 +454,5 @@ var tab=parseFloat(getComputedStyle(s).getPropertyValue('--tab'))||0;
 c.forEach(function(e){e.style.minHeight=''});var h=c.map(function(e){return e.offsetHeight});
 for(var i=1;i<c.length;i++){var need=0;for(var j=0;j<i;j++)need=Math.max(need,h[j]-(i-j)*tab);if(need>h[i]){h[i]=Math.ceil(need);c[i].style.minHeight=h[i]+'px'}}}
 fit();addEventListener('load',fit);addEventListener('resize',fit);if(window.ResizeObserver){var ro=new ResizeObserver(fit);[].forEach.call(s.querySelectorAll('.ed-pages'),function(e){ro.observe(e)})}})();
+/* logo reel on the Logo Design page */
+(function(){if(!document.querySelector('.page-logos .marks-h'))return;const s=document.createElement('script');const me=document.querySelector('script[src*="site.js"]');s.src=me?me.src.replace(/site\.js/,'reel.js'):'assets/reel.js';s.defer=true;document.head.appendChild(s);})();
